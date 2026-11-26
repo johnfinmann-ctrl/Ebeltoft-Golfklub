@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="da" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebeltoft Golf Club – Golf i Mols Bjerge</title>
+<meta name="description" content="Ebeltoft Golf Club – golf, natur og fællesskab. 18 huller med havudsigt, Café To, Pay & Play og plads til alle.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/">
+<!-- hreflang -->
+<link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=da">
+<link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=en">
+<link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/">
+<meta property="og:title" content="Ebeltoft Golf Club – Golf i Mols Bjerge">
+<meta property="og:description" content="18 huller med havudsigt · Café To · Pay & Play · For alle">
+<meta property="og:image" content="https://ebeltoft-golfclub.dk/wp-content/uploads/2023/01/DSC00039-scaled.jpg">
+<meta property="og:locale" content="da_DK">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="de_DE">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ebeltoft Golf Club">
+<meta name="twitter:description" content="Golf i Mols Bjerge – 18 huller med havudsigt">
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a2e1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EGC Golf">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsClub",
+  "name": "Ebeltoft Golf Club",
+  "alternateName": "EGC",
+  "description": "18-hullers golfbane med havudsigt over Ebeltoft Vig i Mols Bjerge",
+  "url": "https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/",
+  "telephone": "+4571781006",
+  "email": "sekretariat@ebeltoft-golfclub.dk",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gl. Egholmvej 1",
+    "addressLocality": "Ebeltoft",
+    "postalCode": "8400",
+    "addressCountry": "DK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 56.1958,
+    "longitude": 10.6835
+  },
+  "sport": "Golf",
+  "numberOfHoles": 18,
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
+  },
+  "sameAs": ["https://www.golfbox.dk"]
+}
+</script>
+<style>
+/* ═══════════════════════════════════════════════
+   EGC 2.0 – DESIGN TOKENS & RESET
+═══════════════════════════════════════════════ */
+:root {
+  --g-dark: #1a2e1a;
+  --g-mid: #2d4a2d;
+  --g-light: #3d6b3d;
+  --gold: #c9a84c;
+  --gold-l: #e2c97e;
+  --sand: #f5efe6;
+  --sand-d: #ede5d8;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --text-m: #444;
+  --text-l: #666;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 4px 20px rgba(0,0,0,.12);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,.18);
+  --transition: .3s ease;
+  --nav-h: 72px;
+  --infobar-h: 36px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:var(--white);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font:inherit}
+input,textarea,select{font:inherit}
+ul,ol{list-style:none}
+h1,h2,h3,h4,h5{font-family:'Cormorant Garamond',serif;line-height:1.2}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ═══════════════════════════════════════════════
+   SPA PAGE SYSTEM
+═══════════════════════════════════════════════ */
+.pg{display:none;min-height:100vh;padding-top:var(--nav-h)}
+.pg.on{display:block}
+
+/* ═══════════════════════════════════════════════
+   INFO BAR (SCROLLING)
+═══════════════════════════════════════════════ */
+#info-bar{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--infobar-h);
+  background:var(--g-dark);
+  color:var(--gold-l);
+  font-size:.8rem;
+  font-weight:500;
+  letter-spacing:.03em;
+  z-index:1001;
+  overflow:hidden;
+  display:none;
+}
+#info-bar.visible{display:block}
+#info-bar-track{
+  display:flex;align-items:center;
+  height:100%;
+  white-space:nowrap;
+  animation:marquee 30s linear infinite;
+}
+#info-bar-track:hover{animation-play-state:paused}
+@keyframes marquee{
+  0%{transform:translateX(100vw)}
+  100%{transform:translateX(-100%)}
+}
+body.has-infobar{--nav-top:var(--infobar-h)}
+body.has-infobar .pg{padding-top:calc(var(--nav-h) + var(--infobar-h))}
+body.has-infobar #main-nav{top:var(--infobar-h)}
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+#main-nav{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-h);
+  background:rgba(26,46,26,.97);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  z-index:1000;
+  display:flex;align-items:center;
+  padding:0 1.5rem;
+  transition:background var(--transition),box-shadow var(--transition);
+}
+#main-nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-logo{
+  display:flex;align-items:center;gap:.7rem;
+  margin-right:auto;
+  cursor:pointer;
+}
+.nav-logo-icon{width:40px;height:40px;flex-shrink:0}
+.nav-logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;
+  font-weight:600;
+  color:var(--gold-l);
+  line-height:1.1;
+}
+.nav-logo-text span{display:block;font-size:.7rem;font-weight:400;color:rgba(226,201,126,.7);letter-spacing:.08em;font-family:'DM Sans',sans-serif}
+.nav-links{
+  display:flex;align-items:center;gap:.25rem;
+}
+.nav-link{
+  color:rgba(255,255,255,.85);
+  font-size:.82rem;
+  font-weight:500;
+  letter-spacing:.03em;
+  padding:.45rem .7rem;
+  border-radius:var(--radius-sm);
+  transition:color var(--transition),background var(--transition);
+  position:relative;
+  white-space:nowrap;
+}
+.nav-link:hover,.nav-link.active{color:var(--gold-l);background:rgba(201,168,76,.12)}
+.nav-dropdown{position:relative}
+.nav-dropdown-menu{
+  position:absolute;top:calc(100% + 8px);left:0;
+  background:var(--g-dark);
+  border:1px solid rgba(201,168,76,.2);
+  border-radius:var(--radius);
+  padding:.5rem;
+  min-width:180px;
+  opacity:0;visibility:hidden;
+  transform:translateY(-6px);
+  transition:all var(--transition);
+  z-index:100;
+  box-shadow:var(--shadow-lg);
+}
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu{opacity:1;visibility:visible;transform:none}
+.nav-dropdown-menu a{
+  display:block;padding:.5rem .8rem;
+  color:rgba(255,255,255,.8);
+  font-size:.8rem;
+  border-radius:var(--radius-sm);
+  transition:all var(--transition);
+}
+.nav-dropdown-menu a:hover{background:rgba(201,168,76,.15);color:var(--gold-l)}
+/* Book button */
+.nav-book-btn{
+  background:var(--gold);
+  color:var(--g-dark)!important;
+  font-weight:600!important;
+  padding:.45rem 1rem!important;
+  border-radius:var(--radius-sm);
+  margin-left:.5rem;
+  transition:background var(--transition),transform var(--transition)!important;
+}
+.nav-book-btn:hover{background:var(--gold-l)!important;transform:translateY(-1px)}
+/* Language selector */
+.nav-lang{
+  display:flex;align-items:center;gap:.2rem;
+  margin-left:.5rem;
+  padding:.3rem .5rem;
+  border:1px solid rgba(201,168,76,.3);
+  border-radius:var(--radius-sm);
+}
+.nav-lang-btn{
+  color:rgba(255,255,255,.6);
+  font-size:.75rem;
+  font-weight:500;
+  letter-spacing:.05em;
+  padding:.1rem .3rem;
+  border-radius:3px;
+  transition:all var(--transition);
+}
+.nav-lang-btn.active,.nav-lang-btn:hover{color:var(--gold-l);background:rgba(201,168,76,.15)}
+.nav-lang-sep{color:rgba(255,255,255,.25);font-size:.7rem}
+/* Hamburger */
+.nav-hamburger{
+  display:none;
+  flex-direction:column;gap:5px;
+  padding:.5rem;
+  margin-left:.5rem;
+}
+.nav-hamburger span{
+  display:block;width:22px;height:2px;
+  background:var(--gold-l);
+  border-radius:2px;
+  transition:all var(--transition);
+}
+.nav-hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+/* Mobile menu */
+#mobile-menu{
+  position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+  background:var(--g-dark);
+  z-index:999;
+  overflow-y:auto;
+  padding:1.5rem;
+  transform:translateX(100%);
+  transition:transform .35s ease;
+}
+#mobile-menu.open{transform:none}
+.mobile-menu-section{margin-bottom:1.5rem}
+.mobile-menu-section h4{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);
+  font-size:1rem;
+  margin-bottom:.7rem;
+  padding-bottom:.4rem;
+  border-bottom:1px solid rgba(201,168,76,.2);
+}
+.mobile-menu-section a{
+  display:block;padding:.6rem 0;
+  color:rgba(255,255,255,.8);
+  font-size:.9rem;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition:color var(--transition);
+}
+.mobile-menu-section a:hover{color:var(--gold-l)}
+@media(max-width:1100px){.nav-links{display:none}}
+@media(max-width:1100px){.nav-hamburger{display:flex}}
+
+/* ═══════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.75rem 1.75rem;
+  border-radius:var(--radius-sm);
+  font-weight:600;
+  font-size:.9rem;
+  letter-spacing:.04em;
+  transition:all var(--transition);
+  cursor:pointer;border:none;
+}
+.btn-primary{background:var(--gold);color:var(--g-dark)}
+.btn-primary:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,.4)}
+.btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.6)}
+.btn-outline:hover{border-color:var(--gold-l);color:var(--gold-l);transform:translateY(-2px)}
+.btn-green{background:var(--g-light);color:var(--white)}
+.btn-green:hover{background:var(--g-mid);transform:translateY(-2px)}
+.btn-sm{padding:.5rem 1rem;font-size:.82rem}
+.btn-danger{background:#c0392b;color:#fff}
+.btn-danger:hover{background:#a93226}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero{
+  position:relative;height:100vh;min-height:600px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:var(--g-dark);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://ebeltoft-golfclub.dk/wp-content/uploads/2023/01/DSC00039-scaled.jpg') center/cover no-repeat;
+  animation:kenburns 20s ease-in-out infinite alternate;
+  transform-origin:center;
+}
+@keyframes kenburns{
+  0%{transform:scale(1) translate(0,0)}
+  100%{transform:scale(1.08) translate(-2%,1%)}
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(26,46,26,.7) 0%,rgba(26,46,26,.5) 50%,rgba(26,46,26,.7) 100%);
+}
+.hero-content{
+  position:relative;z-index:1;
+  text-align:center;color:var(--white);
+  padding:0 1.5rem;
+  max-width:700px;
+  animation:fadeInUp .8s ease both;
+}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero-eyebrow{
+  font-size:.8rem;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gold-l);
+  margin-bottom:1rem;
+}
+.hero-title{
+  font-size:clamp(2.2rem,6vw,4rem);
+  font-weight:700;line-height:1.1;
+  margin-bottom:1rem;
+}
+.hero-title em{color:var(--gold-l);font-style:normal}
+.hero-sub{
+  font-size:1.05rem;color:rgba(255,255,255,.8);
+  margin-bottom:2.5rem;line-height:1.6;
+}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+/* Ball roll animation */
+.hero-ball{
+  position:absolute;bottom:2rem;left:-60px;
+  width:50px;height:50px;
+  animation:ballRoll 3s ease-out 1s both;
+  z-index:2;
+}
+@keyframes ballRoll{
+  0%{left:-60px;transform:rotate(0deg)}
+  100%{left:calc(50% - 25px);transform:rotate(720deg)}
+}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:rgba(255,255,255,.5);font-size:.7rem;letter-spacing:.1em;
+  animation:bounce 2s ease-in-out infinite;
+  z-index:2;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+
+/* ═══════════════════════════════════════════════
+   SHORTCUT CARDS (FRONT PAGE)
+═══════════════════════════════════════════════ */
+.shortcut-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1rem;
+  padding:2rem 1.5rem;
+  max-width:1100px;margin:0 auto;
+}
+.sc-card{
+  background:var(--white);
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:var(--radius);
+  padding:1.5rem 1rem;
+  text-align:center;
+  cursor:pointer;
+  transition:all var(--transition);
+  box-shadow:var(--shadow);
+  animation:fadeInUp .5s ease both;
+}
+.sc-card:nth-child(1){animation-delay:.1s}
+.sc-card:nth-child(2){animation-delay:.2s}
+.sc-card:nth-child(3){animation-delay:.3s}
+.sc-card:nth-child(4){animation-delay:.4s}
+.sc-card:nth-child(5){animation-delay:.5s}
+.sc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(201,168,76,.3)}
+.sc-icon{
+  width:48px;height:48px;
+  margin:0 auto .8rem;
+  color:var(--g-light);
+  transition:color var(--transition);
+}
+.sc-card:hover .sc-icon{color:var(--gold)}
+.sc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:600;
+  color:var(--g-dark);margin-bottom:.25rem;
+}
+.sc-sub{font-size:.78rem;color:var(--text-l)}
+
+/* ═══════════════════════════════════════════════
+   WEATHER WIDGET
+═══════════════════════════════════════════════ */
+.weather-section{
+  background:var(--g-dark);
+  color:var(--white);
+  padding:2.5rem 1.5rem;
+}
+.weather-inner{max-width:1100px;margin:0 auto}
+.weather-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem;
+}
+.weather-header h2{
+  font-size:1.6rem;color:var(--gold-l);
+}
+.weather-updated{font-size:.75rem;color:rgba(255,255,255,.5);font-style:italic}
+.weather-grid{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:1.5rem;
+  align-items:start;
+}
+@media(max-width:650px){.weather-grid{grid-template-columns:1fr}}
+/* Course status */
+.course-status-box{
+  background:rgba(255,255,255,.07);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  border-left:4px solid var(--gold);
+}
+.course-status-box.open{border-left-color:#4caf50}
+.course-status-box.closed{border-left-color:#f44336}
+.course-status-box.limited{border-left-color:#ff9800}
+.course-status-box.unknown{border-left-color:var(--gold)}
+.course-status-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.6);margin-bottom:.4rem}
+.course-status-value{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
+.course-status-value.open{color:#81c784}
+.course-status-value.closed{color:#e57373}
+.course-status-value.limited{color:#ffb74d}
+.course-status-note{font-size:.8rem;color:rgba(255,255,255,.6);margin-top:.4rem;font-style:italic}
+.course-status-stale{
+  font-size:.75rem;color:#ffb74d;
+  margin-top:.4rem;
+  display:flex;align-items:center;gap:.3rem;
+}
+/* Forecast */
+.forecast-row{
+  display:flex;gap:1rem;overflow-x:auto;padding-bottom:.5rem;
+}
+.forecast-item{
+  flex:0 0 auto;
+  background:rgba(255,255,255,.07);
+  border-radius:var(--radius);
+  padding:.8rem 1rem;
+  text-align:center;
+  min-width:90px;
+}
+.forecast-time{font-size:.72rem;color:rgba(255,255,255,.6);margin-bottom:.3rem}
+.forecast-icon{font-size:1.5rem;margin-bottom:.3rem;line-height:1}
+.forecast-temp{font-size:1rem;font-weight:600;color:var(--gold-l)}
+.forecast-detail{font-size:.7rem;color:rgba(255,255,255,.5);margin-top:.2rem}
+.weather-dmi{
+  margin-top:1rem;
+  font-size:.8rem;
+}
+.weather-dmi a{color:var(--gold-l);text-decoration:underline}
+
+/* ═══════════════════════════════════════════════
+   EVENTS SECTION
+═══════════════════════════════════════════════ */
+.events-section{padding:3rem 1.5rem}
+.events-inner{max-width:1100px;margin:0 auto}
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2rem;flex-wrap:wrap;gap:.5rem;
+}
+.section-title{
+  font-size:2rem;color:var(--g-dark);
+  position:relative;padding-bottom:.5rem;
+}
+.section-title::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:40px;height:3px;background:var(--gold);border-radius:2px;
+}
+.events-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.25rem;
+}
+.event-card{
+  background:var(--white);
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  box-shadow:var(--shadow);
+  transition:all var(--transition);
+  position:relative;overflow:hidden;
+}
+.event-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:3px;background:linear-gradient(90deg,var(--g-light),var(--gold));
+}
+.event-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.event-date-badge{
+  display:inline-flex;flex-direction:column;align-items:center;
+  background:var(--g-dark);color:var(--white);
+  border-radius:var(--radius-sm);
+  padding:.4rem .7rem;
+  margin-bottom:.8rem;
+  font-size:.75rem;
+}
+.event-date-badge .day{font-size:1.4rem;font-weight:700;line-height:1}
+.event-date-badge .month{text-transform:uppercase;letter-spacing:.08em;font-size:.65rem;color:var(--gold-l)}
+.event-title{font-size:1.1rem;font-weight:600;margin-bottom:.4rem;color:var(--g-dark)}
+.event-meta{font-size:.8rem;color:var(--text-l);margin-bottom:.8rem;line-height:1.5}
+.event-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.event-spots{font-size:.78rem;color:var(--text-l)}
+.event-full-badge{
+  display:inline-block;padding:.25rem .6rem;
+  background:#fce4e4;color:#c0392b;
+  border-radius:4px;font-size:.75rem;font-weight:600;
+}
+/* Receipt modal */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  z-index:2000;display:flex;align-items:center;justify-content:center;
+  padding:1rem;opacity:0;visibility:hidden;transition:all var(--transition);
+}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal-box{
+  background:var(--white);border-radius:var(--radius);
+  padding:2rem;max-width:480px;width:100%;
+  box-shadow:var(--shadow-lg);
+  transform:scale(.95);transition:transform var(--transition);
+  text-align:center;
+}
+.modal-overlay.open .modal-box{transform:none}
+.modal-icon{font-size:3rem;margin-bottom:1rem}
+.modal-title{font-size:1.5rem;margin-bottom:.5rem;color:var(--g-dark)}
+.modal-body{color:var(--text-m);margin-bottom:1.5rem;line-height:1.6}
+
+/* ═══════════════════════════════════════════════
+   VOLUNTEER SECTION
+═══════════════════════════════════════════════ */
+.volunteer-card{
+  background:var(--sand);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  border-left:4px solid var(--g-light);
+  margin-bottom:1rem;
+  transition:all var(--transition);
+}
+.volunteer-card:hover{transform:translateX(4px)}
+.volunteer-title{font-size:1rem;font-weight:600;color:var(--g-dark);margin-bottom:.3rem}
+.volunteer-meta{font-size:.8rem;color:var(--text-l);margin-bottom:.7rem}
+.volunteer-contact{font-size:.8rem;color:var(--text-m)}
+
+/* ═══════════════════════════════════════════════
+   CHATBOT
+═══════════════════════════════════════════════ */
+#chat-fab{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  width:56px;height:56px;
+  background:var(--g-dark);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.3);
+  z-index:900;cursor:pointer;
+  transition:all var(--transition);
+  color:var(--gold-l);
+}
+#chat-fab:hover{transform:scale(1.08);background:var(--g-mid)}
+#chat-fab .badge{
+  position:absolute;top:-4px;right:-4px;
+  width:18px;height:18px;background:var(--gold);
+  border-radius:50%;font-size:.65rem;font-weight:700;
+  color:var(--g-dark);display:flex;align-items:center;justify-content:center;
+}
+#chat-window{
+  position:fixed;bottom:5rem;right:1.5rem;
+  width:360px;max-width:calc(100vw - 2rem);
+  height:500px;max-height:calc(100vh - 7rem);
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);
+  z-index:900;
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(10px) scale(.97);
+  transition:all var(--transition);
+  overflow:hidden;border:1px solid rgba(0,0,0,.1);
+}
+#chat-window.open{opacity:1;visibility:visible;transform:none}
+.chat-header{
+  background:var(--g-dark);color:var(--white);
+  padding:1rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.chat-header-title{display:flex;align-items:center;gap:.7rem}
+.chat-header-title svg{color:var(--gold-l)}
+.chat-header-name{font-weight:600;font-size:.9rem}
+.chat-header-sub{font-size:.72rem;color:rgba(255,255,255,.6)}
+.chat-close{color:rgba(255,255,255,.7);font-size:1.2rem;line-height:1;padding:.2rem}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+.chat-msg{
+  max-width:85%;padding:.6rem .9rem;
+  border-radius:14px;font-size:.85rem;line-height:1.5;
+}
+.chat-msg.user{
+  align-self:flex-end;
+  background:var(--g-dark);color:var(--white);
+  border-bottom-right-radius:4px;
+}
+.chat-msg.bot{
+  align-self:flex-start;
+  background:var(--sand);color:var(--text);
+  border-bottom-left-radius:4px;
+}
+.chat-input-row{
+  padding:.75rem;
+  display:flex;gap:.5rem;
+  border-top:1px solid rgba(0,0,0,.08);
+}
+.chat-input{
+  flex:1;border:1px solid rgba(0,0,0,.12);
+  border-radius:var(--radius-sm);
+  padding:.6rem .9rem;font-size:.85rem;
+  outline:none;transition:border-color var(--transition);
+}
+.chat-input:focus{border-color:var(--g-light)}
+.chat-send{
+  background:var(--g-dark);color:var(--white);
+  border-radius:var(--radius-sm);
+  padding:.6rem .9rem;
+  transition:background var(--transition);
+}
+.chat-send:hover{background:var(--g-mid)}
+.chat-typing{display:flex;gap:.3rem;align-items:center;padding:.5rem}
+.chat-typing span{
+  width:7px;height:7px;background:var(--text-l);border-radius:50%;
+  animation:typing .8s ease-in-out infinite;
+}
+.chat-typing span:nth-child(2){animation-delay:.15s}
+.chat-typing span:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+/* ═══════════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════════ */
+.admin-login-box{
+  max-width:400px;margin:4rem auto;padding:2rem;
+  background:var(--white);border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);text-align:center;
+}
+.admin-panel-inner{max-width:1000px;margin:0 auto;padding:2rem 1.5rem}
+.admin-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.admin-tab{
+  padding:.5rem 1rem;border-radius:var(--radius-sm);
+  font-size:.85rem;font-weight:500;
+  background:rgba(0,0,0,.06);color:var(--text-m);
+  cursor:pointer;transition:all var(--transition);border:none;
+}
+.admin-tab.active{background:var(--g-dark);color:var(--white)}
+.admin-tab-panel{display:none}
+.admin-tab-panel.active{display:block}
+.admin-form{display:flex;flex-direction:column;gap:1rem;max-width:600px}
+.admin-form label{font-size:.85rem;font-weight:500;color:var(--text-m);margin-bottom:.25rem;display:block}
+.admin-form input,.admin-form textarea,.admin-form select{
+  width:100%;padding:.7rem .9rem;
+  border:1px solid rgba(0,0,0,.15);border-radius:var(--radius-sm);
+  font-size:.9rem;transition:border-color var(--transition);
+}
+.admin-form input:focus,.admin-form textarea:focus,.admin-form select:focus{
+  outline:none;border-color:var(--g-light);
+}
+.admin-form textarea{resize:vertical;min-height:100px}
+.admin-form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.admin-form-row{grid-template-columns:1fr}}
+.admin-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem}
+.admin-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:1rem}
+.admin-table th,.admin-table td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid rgba(0,0,0,.07)}
+.admin-table th{background:var(--sand);font-weight:600;color:var(--g-dark)}
+.admin-table tr:hover td{background:rgba(0,0,0,.02)}
+.status-badge{
+  display:inline-block;padding:.2rem .6rem;border-radius:4px;font-size:.72rem;font-weight:600;
+}
+.status-badge.published{background:#e8f5e9;color:#2e7d32}
+.status-badge.draft{background:#fff3e0;color:#e65100}
+.status-badge.expired{background:#fce4e4;color:#c62828}
+
+/* ═══════════════════════════════════════════════
+   POPUP
+═══════════════════════════════════════════════ */
+#popup-modal{z-index:3000}
+#popup-modal .modal-box{max-width:520px;text-align:left}
+.popup-title{font-size:1.4rem;margin-bottom:.7rem;color:var(--g-dark)}
+.popup-body{color:var(--text-m);line-height:1.6;margin-bottom:1.25rem;font-size:.9rem}
+.popup-dismiss{font-size:.8rem;color:var(--text-l);text-decoration:underline;cursor:pointer;background:none;border:none}
+
+/* ═══════════════════════════════════════════════
+   PWA PROMPTS
+═══════════════════════════════════════════════ */
+.pwa-banner{
+  position:fixed;bottom:1.5rem;left:1.5rem;
+  background:var(--g-dark);color:var(--white);
+  border-radius:var(--radius);padding:1rem 1.25rem;
+  max-width:320px;box-shadow:var(--shadow-lg);
+  z-index:800;
+  display:none;
+  animation:slideUp .4s ease;
+}
+.pwa-banner.visible{display:block}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.pwa-banner-title{font-weight:600;margin-bottom:.3rem;font-size:.9rem}
+.pwa-banner-body{font-size:.8rem;color:rgba(255,255,255,.75);margin-bottom:.8rem;line-height:1.5}
+.pwa-banner-actions{display:flex;gap:.5rem}
+.pwa-banner-btn{
+  padding:.4rem .9rem;border-radius:var(--radius-sm);
+  font-size:.8rem;font-weight:600;cursor:pointer;border:none;
+}
+.pwa-banner-btn.primary{background:var(--gold);color:var(--g-dark)}
+.pwa-banner-btn.secondary{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+
+/* ═══════════════════════════════════════════════
+   GDPR COOKIE BANNER
+═══════════════════════════════════════════════ */
+#gdpr-banner{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--g-dark);color:var(--white);
+  padding:1rem 1.5rem;z-index:5000;
+  display:none;
+  align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+#gdpr-banner.visible{display:flex}
+.gdpr-text{font-size:.85rem;color:rgba(255,255,255,.8);max-width:600px;line-height:1.5}
+.gdpr-actions{display:flex;gap:.75rem;flex-shrink:0}
+.gdpr-btn{
+  padding:.5rem 1.1rem;border-radius:var(--radius-sm);
+  font-size:.82rem;font-weight:600;cursor:pointer;border:none;
+}
+.gdpr-btn.accept{background:var(--gold);color:var(--g-dark)}
+.gdpr-btn.necessary{background:rgba(255,255,255,.12);color:var(--white)}
+
+/* ═══════════════════════════════════════════════
+   GENERAL CONTENT STYLES
+═══════════════════════════════════════════════ */
+.content-section{padding:3rem 1.5rem}
+.content-inner{max-width:1100px;margin:0 auto}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:768px){.two-col{grid-template-columns:1fr}}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:768px){.three-col{grid-template-columns:1fr}}
+.card{
+  background:var(--white);border:1px solid rgba(0,0,0,.08);
+  border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);
+}
+.section-eyebrow{
+  font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.5rem;display:block;
+}
+.lead{font-size:1.1rem;color:var(--text-m);line-height:1.7;margin-bottom:1.5rem}
+.price-tag{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:700;color:var(--g-dark);
+}
+.price-tag small{font-size:1rem;font-weight:400;color:var(--text-l)}
+.info-box{
+  background:var(--sand);border-radius:var(--radius);padding:1.25rem;
+  border-left:4px solid var(--gold);margin:1rem 0;font-size:.9rem;line-height:1.6;
+}
+.table-responsive{overflow-x:auto}
+table.data-table{width:100%;border-collapse:collapse;font-size:.88rem}
+table.data-table th,table.data-table td{padding:.6rem .8rem;border-bottom:1px solid rgba(0,0,0,.07);text-align:left}
+table.data-table th{background:var(--g-dark);color:var(--white);font-weight:600}
+table.data-table tr:hover td{background:rgba(0,0,0,.02)}
+/* Page headers */
+.page-hero{
+  background:linear-gradient(135deg,var(--g-dark) 0%,var(--g-mid) 100%);
+  color:var(--white);padding:4rem 1.5rem 3rem;text-align:center;
+}
+.page-hero h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.5rem;color:var(--gold-l)}
+.page-hero p{font-size:1rem;color:rgba(255,255,255,.75);max-width:500px;margin:0 auto}
+/* Scroll animations */
+.scroll-reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.scroll-reveal.in-view{opacity:1;transform:none}
+/* Footer */
+#main-footer{
+  background:var(--g-dark);color:rgba(255,255,255,.75);
+  padding:3rem 1.5rem 2rem;
+}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-bottom:2rem}
+.footer-col h4{color:var(--gold-l);font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:1rem}
+.footer-col p,.footer-col a{font-size:.85rem;line-height:1.8;color:rgba(255,255,255,.65)}
+.footer-col a:hover{color:var(--gold-l)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);
+  padding-top:1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:.5rem;
+  font-size:.78rem;color:rgba(255,255,255,.4);
+}
+.footer-bottom a{color:rgba(255,255,255,.5)}
+.footer-bottom a:hover{color:var(--gold-l)}
+/* Notification toast */
+#toast{
+  position:fixed;top:5rem;right:1.5rem;
+  background:var(--g-dark);color:var(--white);
+  padding:.75rem 1.25rem;border-radius:var(--radius-sm);
+  font-size:.85rem;box-shadow:var(--shadow-lg);
+  z-index:9999;
+  transform:translateX(120%);transition:transform .3s ease;
+  max-width:300px;
+}
+#toast.show{transform:none}
+#toast.success{border-left:3px solid #4caf50}
+#toast.error{border-left:3px solid #f44336}
+#toast.info{border-left:3px solid var(--gold)}
+/* Loading spinner */
+.spinner{
+  width:32px;height:32px;border:3px solid rgba(0,0,0,.1);
+  border-top-color:var(--g-light);border-radius:50%;
+  animation:spin .8s linear infinite;margin:1.5rem auto;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty-state{text-align:center;padding:2.5rem;color:var(--text-l);font-size:.9rem}
+/* Form elements */
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.85rem;font-weight:500;margin-bottom:.35rem;color:var(--text-m)}
+.form-control{
+  width:100%;padding:.65rem .9rem;
+  border:1px solid rgba(0,0,0,.15);border-radius:var(--radius-sm);
+  font-size:.9rem;transition:border-color var(--transition);background:var(--white);
+}
+.form-control:focus{outline:none;border-color:var(--g-light);box-shadow:0 0 0 3px rgba(61,107,61,.1)}
+.form-error{font-size:.78rem;color:#c0392b;margin-top:.25rem}
+/* Utility */
+.text-gold{color:var(--gold)}
+.text-green{color:var(--g-light)}
+.text-center{text-align:center}
+.mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}.mt-4{margin-top:2rem}
+.mb-1{margin-bottom:.5rem}.mb-2{margin-bottom:1rem}.mb-3{margin-bottom:1.5rem}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<!-- ═══════════════════════════════════════════════
+     INFO BAR
+═══════════════════════════════════════════════ -->
+<div id="info-bar" role="marquee" aria-label="Aktuelle meddelelser">
+  <div id="info-bar-track"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════ -->
+<nav id="main-nav" role="navigation" aria-label="Hovednavigation">
+  <div class="nav-logo" onclick="goTo('forside')" aria-label="Ebeltoft Golf Club – Forside" role="button" tabindex="0">
+    <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="#2d4a2d" stroke="#c9a84c" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="10" fill="none" stroke="#c9a84c" stroke-width="1" stroke-dasharray="2 2"/>
+      <circle cx="20" cy="20" r="4" fill="#c9a84c"/>
+      <path d="M20 8v5M20 27v5M8 20h5M27 20h5" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-logo-text">
+      Ebeltoft Golf Club
+      <span>Ebeltoft · Mols Bjerge</span>
+    </div>
+  </div>
+
+  <div class="nav-links" role="menubar">
+    <a href="https://www.golfbox.dk" target="_blank" rel="noopener" class="nav-link nav-book-btn" data-i18n="nav_book">Book tid</a>
+    <button class="nav-link" onclick="goTo('bliv-medlem')" data-i18n="nav_members" role="menuitem">Bliv Medlem</button>
+    <div class="nav-dropdown" role="menuitem">
+      <button class="nav-link" aria-haspopup="true" data-i18n="nav_guest">Gæst ▾</button>
+      <div class="nav-dropdown-menu" role="menu">
+        <a onclick="goTo('greenfee')" data-i18n="nav_guest_greenfee" role="menuitem">Greenfee</a>
+        <a onclick="goTo('prov-golf')" data-i18n="nav_guest_prov" role="menuitem">Prøv Golf</a>
+        <a onclick="goTo('pay-and-play')" data-i18n="nav_guest_pay" role="menuitem">Pay & Play</a>
+        <a onclick="goTo('golfamore')" data-i18n="nav_guest_golfamore" role="menuitem">GolfAmore</a>
+        <a onclick="goTo('virksomheder')" data-i18n="nav_guest_virksomheder" role="menuitem">Virksomheder</a>
+      </div>
+    </div>
+    <button class="nav-link" onclick="goTo('cafe2')" data-i18n="nav_cafe" role="menuitem">Café To</button>
+    <div class="nav-dropdown" role="menuitem">
+      <button class="nav-link" aria-haspopup="true" data-i18n="nav_club">Klubliv ▾</button>
+      <div class="nav-dropdown-menu" role="menu">
+        <a onclick="goTo('klubliv')" data-i18n="nav_club_life" role="menuitem">Klubliv</a>
+        <a onclick="goTo('turneringer')" data-i18n="nav_club_tournaments" role="menuitem">Turneringer</a>
+        <a onclick="goTo('traening')" data-i18n="nav_club_training" role="menuitem">Træning</a>
+        <a onclick="goTo('arrangementer')" data-i18n="nav_club_events" role="menuitem">Arrangementer</a>
+        <a onclick="goTo('frivillig')" data-i18n="nav_club_volunteers" role="menuitem">Frivillige</a>
+        <a onclick="goTo('junior')" data-i18n="nav_club_junior" role="menuitem">Junior</a>
+        <a onclick="goTo('kvinder-golf')" data-i18n="nav_club_women" role="menuitem">Kvinder & Golf</a>
+        <a onclick="goTo('maend-golf')" data-i18n="nav_club_men" role="menuitem">Mænd & Golf</a>
+      </div>
+    </div>
+    <button class="nav-link" onclick="goTo('kontakt')" data-i18n="nav_contact" role="menuitem">Kontakt</button>
+
+    <!-- Language selector -->
+    <div class="nav-lang" role="group" aria-label="Sprogvalg">
+      <button class="nav-lang-btn active" onclick="setLang('da')" data-lang="da" aria-label="Dansk">DA</button>
+      <span class="nav-lang-sep" aria-hidden="true">|</span>
+      <button class="nav-lang-btn" onclick="setLang('en')" data-lang="en" aria-label="English">EN</button>
+      <span class="nav-lang-sep" aria-hidden="true">|</span>
+      <button class="nav-lang-btn" onclick="setLang('de')" data-lang="de" aria-label="Deutsch">DE</button>
+    </div>
+  </div>
+
+  <button class="nav-hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-section">
+    <h4>Kom og spil</h4>
+    <a href="https://www.golfbox.dk" target="_blank" rel="noopener">Book tid i GolfBox</a>
+    <a onclick="goTo('greenfee');toggleMobileMenu()">Greenfee</a>
+    <a onclick="goTo('prov-golf');toggleMobileMenu()">Prøv Golf</a>
+    <a onclick="goTo('pay-and-play');toggleMobileMenu()">Pay & Play</a>
+    <a onclick="goTo('golfamore');toggleMobileMenu()">GolfAmore</a>
+    <a onclick="goTo('cafe2');toggleMobileMenu()">Café To</a>
+  </div>
+  <div class="mobile-menu-section">
+    <h4>Bliv medlem</h4>
+    <a onclick="goTo('bliv-medlem');toggleMobileMenu()">Bliv Medlem</a>
+    <a onclick="goTo('virksomheder');toggleMobileMenu()">Virksomheder</a>
+  </div>
+  <div class="mobile-menu-section">
+    <h4>Klubliv</h4>
+    <a onclick="goTo('klubliv');toggleMobileMenu()">Klubliv</a>
+    <a onclick="goTo('turneringer');toggleMobileMenu()">Turneringer</a>
+    <a onclick="goTo('traening');toggleMobileMenu()">Træning</a>
+    <a onclick="goTo('arrangementer');toggleMobileMenu()">Arrangementer</a>
+    <a onclick="goTo('frivillig');toggleMobileMenu()">Frivillige opgaver</a>
+    <a onclick="goTo('junior');toggleMobileMenu()">Junior</a>
+    <a onclick="goTo('kvinder-golf');toggleMobileMenu()">Kvinder & Golf</a>
+    <a onclick="goTo('maend-golf');toggleMobileMenu()">Mænd & Golf</a>
+  </div>
+  <div class="mobile-menu-section">
+    <h4>Information</h4>
+    <a onclick="goTo('kontakt');toggleMobileMenu()">Kontakt</a>
+    <a onclick="goTo('historie');toggleMobileMenu()">Klubbens Historie</a>
+  </div>
+  <div class="mobile-menu-section">
+    <h4>Sprog</h4>
+    <a onclick="setLang('da')">Dansk</a>
+    <a onclick="setLang('en')">English</a>
+    <a onclick="setLang('de')">Deutsch</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: FORSIDE
+═══════════════════════════════════════════════ -->
+<main id="pg-forside" class="pg on" role="main" style="padding-top:0">
+  <!-- Hero -->
+  <section class="hero" aria-label="Velkommen til Ebeltoft Golf Club">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <!-- Golf ball roll animation -->
+    <svg class="hero-ball" viewBox="0 0 50 50" aria-hidden="true">
+      <circle cx="25" cy="25" r="24" fill="white" stroke="#ddd" stroke-width="1"/>
+      <circle cx="20" cy="20" r="2.5" fill="#bbb"/>
+      <circle cx="30" cy="20" r="2.5" fill="#bbb"/>
+      <circle cx="25" cy="30" r="2.5" fill="#bbb"/>
+      <circle cx="17" cy="27" r="2" fill="#bbb"/>
+      <circle cx="33" cy="27" r="2" fill="#bbb"/>
+    </svg>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Ebeltoft · Mols Bjerge · Danmark</p>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title">Golf i hjertet af</span><br>
+        <em data-i18n="hero_title_em">Mols Bjerge</em>
+      </h1>
+      <p class="hero-sub" data-i18n="hero_sub">18 huller med havudsigt · Café To · Pay &amp; Play</p>
+      <div class="hero-actions">
+        <a href="https://www.golfbox.dk" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero_cta_book">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          BOOK TID I GOLFBOX
+        </a>
+        <button class="btn btn-outline" onclick="goTo('bliv-medlem')" data-i18n="hero_cta_member">BLIV MEDLEM</button>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Shortcut cards -->
+  <section class="shortcut-row" aria-label="Hurtig navigation">
+    <div class="sc-card scroll-reveal" onclick="window.open('https://www.golfbox.dk','_blank')" role="button" tabindex="0">
+      <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <div class="sc-title" data-i18n="sc_book">Book tid</div>
+      <div class="sc-sub" data-i18n="sc_book_sub">Via GolfBox</div>
+    </div>
+    <div class="sc-card scroll-reveal" onclick="goTo('cafe2')" role="button" tabindex="0">
+      <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      <div class="sc-title" data-i18n="sc_cafe">Café To</div>
+      <div class="sc-sub" data-i18n="sc_cafe_sub">Restaurant &amp; Terrasse</div>
+    </div>
+    <div class="sc-card scroll-reveal" onclick="goTo('greenfee')" role="button" tabindex="0">
+      <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <div class="sc-title" data-i18n="sc_guest">Gæst</div>
+      <div class="sc-sub" data-i18n="sc_guest_sub">Greenfee · GolfBox · GolfAmore</div>
+    </div>
+    <div class="sc-card scroll-reveal" id="sc-weather-card" role="button" tabindex="0">
+      <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+      <div class="sc-title" data-i18n="sc_weather">Vejr &amp; Bane</div>
+      <div class="sc-sub" id="sc-weather-status" data-i18n="sc_weather_sub">Aktuel status</div>
+    </div>
+    <div class="sc-card scroll-reveal" onclick="toggleChat()" role="button" tabindex="0">
+      <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <div class="sc-title" data-i18n="sc_chat">AI Assistent</div>
+      <div class="sc-sub" data-i18n="sc_chat_sub">Spørg om EGC</div>
+    </div>
+  </section>
+
+  <!-- Weather Widget -->
+  <section class="weather-section scroll-reveal" id="weather-widget" aria-label="Vejr og banestatus">
+    <div class="weather-inner">
+      <div class="weather-header">
+        <h2 data-i18n="weather_title">Vejr &amp; Banestatus</h2>
+        <span class="weather-updated" id="weather-updated-text"></span>
+      </div>
+      <div class="weather-grid">
+        <div>
+          <div class="course-status-box unknown" id="course-status-box" aria-live="polite">
+            <div class="course-status-label" data-i18n="course_status_label">Banestatus</div>
+            <div class="course-status-value" id="course-status-value">Henter...</div>
+            <div class="course-status-note" id="course-status-note"></div>
+            <div class="course-status-stale hidden" id="course-status-stale">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span data-i18n="course_stale">Banestatus ikke bekræftet aktuel</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="forecast-row" id="forecast-row" aria-label="Vejrudsigt">
+            <div class="empty-state" style="min-height:80px">
+              <div class="spinner"></div>
+            </div>
+          </div>
+          <div class="weather-dmi">
+            <a href="https://www.dmi.dk/lokation/Danmark/8400/Ebeltoft/" target="_blank" rel="noopener" data-i18n="weather_dmi">
+              DMI Vejrradar for Ebeltoft →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Front page events preview -->
+  <section class="events-section" id="fp-events" aria-label="Kommende arrangementer">
+    <div class="events-inner">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="events_title">Kommende arrangementer</h2>
+        <button class="btn btn-outline btn-sm" onclick="goTo('arrangementer')" style="border-color:var(--g-light);color:var(--g-dark)">Se alle →</button>
+      </div>
+      <div class="events-grid" id="fp-events-grid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer on front page -->
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: GREENFEE
+═══════════════════════════════════════════════ -->
+<div id="pg-greenfee" class="pg">
+  <div class="page-hero">
+    <h1>Greenfee</h1>
+    <p>Velkommen som gæst på Ebeltoft Golf Club</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <span class="section-eyebrow">Priser 2024</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Greenfee priser</h2>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Kategori</th><th>Hverdage</th><th>Weekend</th></tr></thead>
+              <tbody>
+                <tr><td>Voksen (HCP ≤ 54)</td><td>320 kr.</td><td>395 kr.</td></tr>
+                <tr><td>Senior (65+)</td><td>270 kr.</td><td>320 kr.</td></tr>
+                <tr><td>Junior (u. 18 år)</td><td>160 kr.</td><td>195 kr.</td></tr>
+                <tr><td>Pay & Play (9 huller)</td><td>195 kr.</td><td>230 kr.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="info-box mt-3">
+            <strong>Booking kræves:</strong> Book din starttid online via GolfBox – se knappen øverst.
+          </div>
+          <a href="https://www.golfbox.dk" target="_blank" rel="noopener" class="btn btn-primary mt-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book i GolfBox
+          </a>
+        </div>
+        <div>
+          <span class="section-eyebrow">Praktisk info</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Inden du spiller</h2>
+          <div class="card mb-2">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Handicap</h4>
+            <p style="font-size:.9rem;line-height:1.6;color:var(--text-m)">Gæster skal have et gyldigt handicap på max 54. Handicap registreres via World Handicap System.</p>
+          </div>
+          <div class="card mb-2">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">GolfAmore</h4>
+            <p style="font-size:.9rem;line-height:1.6;color:var(--text-m)">Nordiske gæster med GolfAmore-aftale spiller til særlig pris. Medtag dit GolfAmore-kort.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Kontakt</h4>
+            <p style="font-size:.9rem;line-height:1.6;color:var(--text-m)">Sekretariat: <a href="tel:+4571781006">71 78 10 06</a><br>
+            E-mail: <a href="mailto:sekretariat@ebeltoft-golfclub.dk">sekretariat@ebeltoft-golfclub.dk</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: BLIV MEDLEM
+═══════════════════════════════════════════════ -->
+<div id="pg-bliv-medlem" class="pg">
+  <div class="page-hero">
+    <h1>Bliv Medlem</h1>
+    <p>Vær en del af fællesskabet i Ebeltoft Golf Club</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <span class="section-eyebrow">Kontingent 2024</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1.5rem;color:var(--g-dark)">Medlemskab</h2>
+          <div class="three-col" style="grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="card">
+              <div class="price-tag">3.800 kr.<small>/år</small></div>
+              <h4 style="margin:.5rem 0;color:var(--g-dark)">Fuldtidsmedlem</h4>
+              <p style="font-size:.82rem;color:var(--text-l)">Fuld adgang alle dage</p>
+            </div>
+            <div class="card">
+              <div class="price-tag">2.400 kr.<small>/år</small></div>
+              <h4 style="margin:.5rem 0;color:var(--g-dark)">Seniormedlem (65+)</h4>
+              <p style="font-size:.82rem;color:var(--text-l)">Hverdage ubegrænset</p>
+            </div>
+            <div class="card">
+              <div class="price-tag">1.200 kr.<small>/år</small></div>
+              <h4 style="margin:.5rem 0;color:var(--g-dark)">Juniormedlem (u. 18)</h4>
+              <p style="font-size:.82rem;color:var(--text-l)">Fuld adgang + undervisning</p>
+            </div>
+            <div class="card">
+              <div class="price-tag">3.200 kr.<small>/år</small></div>
+              <h4 style="margin:.5rem 0;color:var(--g-dark)">Fleksibelt (Klub 37+)</h4>
+              <p style="font-size:.82rem;color:var(--text-l)">Spil efter kl. 11 i weekenden</p>
+            </div>
+          </div>
+          <div class="info-box mt-3">Indmeldelse sker via GolfBox. Kontakt sekretariatet ved spørgsmål på <a href="tel:+4571781006">71 78 10 06</a>.</div>
+          <a href="https://www.golfbox.dk" target="_blank" rel="noopener" class="btn btn-primary mt-3">Meld dig ind via GolfBox</a>
+        </div>
+        <div>
+          <span class="section-eyebrow">Fordele</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Som medlem får du</h2>
+          <ul style="display:flex;flex-direction:column;gap:.6rem">
+            <li style="display:flex;gap:.7rem;align-items:flex-start">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g-light)" stroke-width="2.5" flex-shrink="0" style="flex-shrink:0;margin-top:.1rem" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.9rem;line-height:1.5">Ubegrænset spil på 18-hullers banen</span>
+            </li>
+            <li style="display:flex;gap:.7rem;align-items:flex-start">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g-light)" stroke-width="2.5" style="flex-shrink:0;margin-top:.1rem" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.9rem;line-height:1.5">Handicapregistrering via World Handicap System</span>
+            </li>
+            <li style="display:flex;gap:.7rem;align-items:flex-start">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g-light)" stroke-width="2.5" style="flex-shrink:0;margin-top:.1rem" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.9rem;line-height:1.5">GolfAmore fordele – spil på 450+ nordiske baner</span>
+            </li>
+            <li style="display:flex;gap:.7rem;align-items:flex-start">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g-light)" stroke-width="2.5" style="flex-shrink:0;margin-top:.1rem" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.9rem;line-height:1.5">Adgang til turneringer og klubarrangementer</span>
+            </li>
+            <li style="display:flex;gap:.7rem;align-items:flex-start">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g-light)" stroke-width="2.5" style="flex-shrink:0;margin-top:.1rem" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.9rem;line-height:1.5">Rabat i Café To</span>
+            </li>
+            <li style="display:flex;gap:.7rem;align-items:flex-start">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--g-light)" stroke-width="2.5" style="flex-shrink:0;margin-top:.1rem" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.9rem;line-height:1.5">Fællesskab og socialt klubliv</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: CAFÉ TO
+═══════════════════════════════════════════════ -->
+<div id="pg-cafe2" class="pg">
+  <div class="page-hero">
+    <h1>Café To</h1>
+    <p>Restaurant og terrasse med panoramaudsigt over golfbanen</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <span class="section-eyebrow">Om Café To</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Mad, drikke og udsigt</h2>
+          <p class="lead">Café To er åben for alle – ikke kun golfspillere. Nyd en kop kaffe, frokost eller middag med udsigt over den flotte bane og Mols Bjerge.</p>
+          <div class="card mb-2">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Åbningstider</h4>
+            <p style="font-size:.9rem;line-height:1.8;color:var(--text-m)">
+              Mandag – Fredag: 10:00 – 18:00<br>
+              Lørdag – Søndag: 09:00 – 20:00<br>
+              <em style="font-size:.8rem;color:var(--text-l)">Åbningstider kan variere – ring inden besøget</em>
+            </p>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Kontakt &amp; Reservation</h4>
+            <p style="font-size:.9rem;line-height:1.8;color:var(--text-m)">
+              Tlf.: <a href="tel:+4571781006">71 78 10 06</a><br>
+              Ring for bordreservation til grupper
+            </p>
+          </div>
+        </div>
+        <div>
+          <div class="info-box">
+            <strong>Åben for alle</strong><br>
+            Café To er ikke forbeholdt golfmedlemmer. Alle er velkomne til at nyde mad og drikke i omgivelserne ved golfbanen.
+          </div>
+          <div class="card mt-2">
+            <h4 style="margin-bottom:.7rem;color:var(--g-dark)">Vi tilbyder</h4>
+            <ul style="display:flex;flex-direction:column;gap:.4rem">
+              <li style="font-size:.88rem;color:var(--text-m);display:flex;gap:.5rem"><span>☕</span> Kaffe og drikkevarer</li>
+              <li style="font-size:.88rem;color:var(--text-m);display:flex;gap:.5rem"><span>🥗</span> Frokost og snacks</li>
+              <li style="font-size:.88rem;color:var(--text-m);display:flex;gap:.5rem"><span>🍽️</span> Varm mad og aftensmenu</li>
+              <li style="font-size:.88rem;color:var(--text-m);display:flex;gap:.5rem"><span>🏌️</span> Rabat til klubmedlemmer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: PRØV GOLF
+═══════════════════════════════════════════════ -->
+<div id="pg-prov-golf" class="pg">
+  <div class="page-hero">
+    <h1>Prøv Golf</h1>
+    <p>Kom og oplev golfsporten – ingen erfaring kræves</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <span class="section-eyebrow">Kom i gang</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Prøv golf med os</h2>
+          <p class="lead">Ebeltoft Golf Club tilbyder begynderkurser og prøvedage, hvor du kan opleve golfsporten uden at have udstyr eller erfaring.</p>
+          <div class="card mb-2">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Hvad er inkluderet?</h4>
+            <p style="font-size:.9rem;line-height:1.6;color:var(--text-m)">Leje af køller, bolde og introduktion ved vores PGA-uddannede pro. Du lærer de grundlæggende slag og regler.</p>
+          </div>
+          <div class="info-box">Ring til sekretariatet på <a href="tel:+4571781006">71 78 10 06</a> for at tilmelde dig næste prøvedag.</div>
+        </div>
+        <div>
+          <div class="card">
+            <h4 style="margin-bottom:.7rem;color:var(--g-dark)">Begynderkursus</h4>
+            <p style="font-size:.9rem;line-height:1.6;color:var(--text-m)">Vores begynderkurser forløber over 6-8 uger og giver dig et solidt fundament i golf. Du modtager et handicap ved kursets afslutning.</p>
+            <p style="font-size:.88rem;color:var(--gold);font-weight:600;margin-top:.7rem">Fra 1.800 kr. – alle materialer inkluderet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: PAY & PLAY
+═══════════════════════════════════════════════ -->
+<div id="pg-pay-and-play" class="pg">
+  <div class="page-hero">
+    <h1>Pay &amp; Play</h1>
+    <p>Spil 9 huller uden handicap og booking</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <span class="section-eyebrow">For alle</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Pay &amp; Play</h2>
+          <p class="lead">Pay & Play er for dig, der vil spille golf uden at have et handicap. Vælg dine 9 huller og betal ved ankomst.</p>
+          <div class="card mb-2">
+            <div class="price-tag">195 kr.</div>
+            <p style="font-size:.82rem;color:var(--text-l);margin-top:.3rem">9 huller · Hverdage</p>
+          </div>
+          <div class="card">
+            <div class="price-tag">230 kr.</div>
+            <p style="font-size:.82rem;color:var(--text-l);margin-top:.3rem">9 huller · Weekend</p>
+          </div>
+          <div class="info-box mt-3">Køller kan lejes i sekretariatet. Ingen forudgående booking nødvendig.</div>
+        </div>
+        <div>
+          <div class="card">
+            <h4 style="margin-bottom:.7rem;color:var(--g-dark)">Praktisk information</h4>
+            <ul style="display:flex;flex-direction:column;gap:.6rem">
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Ingen handicap kræves</li>
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Ingen booking nødvendig</li>
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Betaling ved ankomst</li>
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Køller kan lejes</li>
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Velegnet til familier</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: GOLFAMORE
+═══════════════════════════════════════════════ -->
+<div id="pg-golfamore" class="pg">
+  <div class="page-hero">
+    <h1>GolfAmore</h1>
+    <p>Spil på 450+ nordiske golfbaner</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <span class="section-eyebrow">Nordisk golf</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">GolfAmore aftalen</h2>
+          <p class="lead">Som GolfAmore-spiller har du adgang til over 450 golfbaner i Norden til særlige priser. Ebeltoft Golf Club er en del af GolfAmore-netværket.</p>
+          <div class="info-box">Besøgende GolfAmore-spillere er velkomne. Medtag dit GolfAmore-kort. Book starttid via GolfBox.</div>
+          <a href="https://www.golfbox.dk" target="_blank" rel="noopener" class="btn btn-primary mt-3">Book via GolfBox</a>
+        </div>
+        <div>
+          <div class="card">
+            <h4 style="margin-bottom:.7rem;color:var(--g-dark)">GolfAmore priser på EGC</h4>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Dag</th><th>Pris</th></tr></thead>
+                <tbody>
+                  <tr><td>Hverdag</td><td>270 kr.</td></tr>
+                  <tr><td>Weekend</td><td>325 kr.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: VIRKSOMHEDER
+═══════════════════════════════════════════════ -->
+<div id="pg-virksomheder" class="pg">
+  <div class="page-hero">
+    <h1>Virksomheder</h1>
+    <p>Golf som teambuilding og erhvervsarrangementer</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <span class="section-eyebrow">Erhvervsgolf</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Golf for virksomheder</h2>
+          <p class="lead">Ebeltoft Golf Club er den perfekte ramme for teambuilding, kundeevents og firmagolf. Vi tilbyder skræddersyede pakker til erhvervsarrangementer.</p>
+          <div class="card mb-2">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Hvad vi tilbyder</h4>
+            <ul style="display:flex;flex-direction:column;gap:.4rem;margin-top:.4rem">
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Tilrettelagte golf-arrangementer</li>
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Instruktion for begyndere</li>
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Forplejning i Café To</li>
+              <li style="font-size:.88rem;color:var(--text-m)">✓ Firmakort til dine medarbejdere</li>
+            </ul>
+          </div>
+          <div class="info-box">Kontakt sekretariatet for et skræddersyet tilbud: <a href="tel:+4571781006">71 78 10 06</a></div>
+        </div>
+        <div>
+          <div class="card">
+            <h4 style="margin-bottom:.7rem;color:var(--g-dark)">Firmakort</h4>
+            <p style="font-size:.9rem;line-height:1.6;color:var(--text-m)">Med et EGC-firmakort giver du dine medarbejdere adgang til golf i naturen. Kortet kan bruges hverdage i åbningstiden.</p>
+            <p style="font-size:.88rem;color:var(--gold);font-weight:600;margin-top:.7rem">Fra 8.000 kr. – op til 5 brugere</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: GÆST (GUEST)
+═══════════════════════════════════════════════ -->
+<div id="pg-gaest" class="pg">
+  <div class="page-hero">
+    <h1>Gæst på EGC</h1>
+    <p>Alt du skal vide som besøgende</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Velkommen som gæst</h2>
+          <p class="lead">Ebeltoft Golf Club byder alle gæster velkommen. 18-hullers banen ligger smukt i Mols Bjerge med udsigt over Ebeltoft Vig.</p>
+          <div class="card mb-2">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Banen</h4>
+            <p style="font-size:.9rem;line-height:1.6;color:var(--text-m)">Par 71 · 5.869 m (dame) / 6.197 m (herre) · Slopeværdi 128/127 · CR 71.0/70.9</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Adresse</h4>
+            <p style="font-size:.9rem;line-height:1.6;color:var(--text-m)">Gl. Egholmvej 1<br>8400 Ebeltoft<br><a href="tel:+4571781006">71 78 10 06</a></p>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h4 style="margin-bottom:.7rem;color:var(--g-dark)">Muligheder for gæster</h4>
+            <ul style="display:flex;flex-direction:column;gap:.6rem">
+              <li><a onclick="goTo('greenfee')" style="color:var(--g-light);cursor:pointer;font-size:.9rem">→ Greenfee (HCP kræves)</a></li>
+              <li><a onclick="goTo('pay-and-play')" style="color:var(--g-light);cursor:pointer;font-size:.9rem">→ Pay &amp; Play (9 huller, intet HCP)</a></li>
+              <li><a onclick="goTo('golfamore')" style="color:var(--g-light);cursor:pointer;font-size:.9rem">→ GolfAmore (nordiske gæster)</a></li>
+              <li><a onclick="goTo('prov-golf')" style="color:var(--g-light);cursor:pointer;font-size:.9rem">→ Prøv Golf (begyndere)</a></li>
+              <li><a onclick="goTo('cafe2')" style="color:var(--g-light);cursor:pointer;font-size:.9rem">→ Café To (åben for alle)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: ARRANGEMENTER
+═══════════════════════════════════════════════ -->
+<div id="pg-arrangementer" class="pg">
+  <div class="page-hero">
+    <h1 data-i18n="events_title">Kommende Arrangementer</h1>
+    <p>Hold dig opdateret med klubbens aktiviteter</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="events_title">Kommende arrangementer</h2>
+      </div>
+      <div class="events-grid" id="events-grid-full">
+        <div class="spinner"></div>
+      </div>
+      <div id="events-archive-section" class="mt-4" style="display:none">
+        <h3 style="font-size:1.4rem;color:var(--g-dark);margin-bottom:1rem;border-top:1px solid rgba(0,0,0,.1);padding-top:1.5rem" data-i18n="events_archive">Tidligere arrangementer</h3>
+        <div class="events-grid" id="events-archive-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: FRIVILLIGE
+═══════════════════════════════════════════════ -->
+<div id="pg-frivillig" class="pg">
+  <div class="page-hero">
+    <h1 data-i18n="volunteer_title">Frivillige opgaver</h1>
+    <p>Gør en forskel for Ebeltoft Golf Club</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="volunteer_title">Frivillige opgaver</h2>
+      </div>
+      <div id="volunteer-list">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: TURNERINGER
+═══════════════════════════════════════════════ -->
+<div id="pg-turneringer" class="pg">
+  <div class="page-hero">
+    <h1>Turneringer</h1>
+    <p>Klubturneringer og matchspil i Ebeltoft Golf Club</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="section-header">
+        <h2 class="section-title">Turneringskalender</h2>
+      </div>
+      <div id="tournaments-list">
+        <div class="spinner"></div>
+      </div>
+      <div class="info-box mt-3">
+        Tilmelding til turneringer sker via <a href="https://www.golfbox.dk" target="_blank" rel="noopener">GolfBox</a>. Kontakt turneringsudvalget ved spørgsmål.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: KLUBLIV
+═══════════════════════════════════════════════ -->
+<div id="pg-klubliv" class="pg">
+  <div class="page-hero">
+    <h1>Klubliv</h1>
+    <p>Fællesskab og aktiviteter i Ebeltoft Golf Club</p>
+  </div>
+  <div class="content-section">
+    <div class="content-inner">
+      <div class="two-col">
+        <div>
+          <span class="section-eyebrow">Om Klubben</span>
+          <h2 style="font-size:1.8rem;margin-bottom:1rem;color:var(--g-dark)">Klubliv i EGC</h2>
+          <p class="lead">Ebeltoft Golf Club er mere end golf – det er et levende fællesskab med aktiviteter for alle aldersgrupper og niveauer.</p>
+          <div class="card mb-2">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Makkerboers</h4>
+            <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">Søg en makker til spil. Find en makker af samme niveau til hyggespil eller træningskampe.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Referater og bestyrelse</h4>
+            <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">Se generalforsamlingsreferater og bestyrelsens sammensætning i <a onclick="goTo('klubarkiv')" style="color:var(--g-light);cursor:pointer">Klubarkivet</a>.</p>
+          </div>
+        </div>
+        <div>
+          <div class="three-col" style="grid-template-columns:1fr;gap:.75rem">
+            <a class="card" onclick="goTo('junior')" style="cursor:pointer;display:block">
+              <h4 style="color:var(--g-dark);margin-bottom:.3rem">Junior</h4>
+              <p style="font-size:.82rem;color:var(--text-l)">Golftilbud til unge under 18 år</p>
+            </a>
+            <a class="card" onclick="goTo('kvinder-golf')" style="cursor:pointer;display:block">
+              <h4 style="color:var(--g-dark);margin-bottom:.3rem">Kvinder &amp; Golf</h4>
+              <p style="font-size:.82rem;color:var(--text-l)">Dameudvalget og dameturneringer</p>
+            </a>
+            <a class="card" onclick="goTo('maend-golf')" style="cursor:pointer;display:block">
+              <h4 style="color:var(--g-dark);margin-bottom:.3rem">Mænd &amp; Golf</h4>
+              <p style="font-size:.82rem;color:var(--text-l)">Herreudvalget og herreturneringer</p>
+            </a>
+            <a class="card" onclick="goTo('makkerboers')" style="cursor:pointer;display:block">
+              <h4 style="color:var(--g-dark);margin-bottom:.3rem">Makkerboers</h4>
+              <p style="font-size:.82rem;color:var(--text-l)">Find en golfmakker</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: JUNIOR
+═══════════════════════════════════════════════ -->
+<div id="pg-junior" class="pg">
+  <div class="page-hero"><h1>Junior Golf</h1><p>Golf for unge under 18 år</p></div>
+  <div class="content-section"><div class="content-inner">
+    <div class="two-col">
+      <div>
+        <p class="lead">EGC har et aktivt juniorprogram for børn og unge. Kom og prøv golf i trygge rammer med professionel instruktion.</p>
+        <div class="card mb-2">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Juniormedlem</h4>
+          <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">1.200 kr./år. Inkluderer ubegrænset spil og adgang til juniorturneringer.</p>
+        </div>
+        <div class="info-box">Ring til sekretariatet på <a href="tel:+4571781006">71 78 10 06</a> for tilmelding.</div>
+      </div>
+      <div>
+        <div class="card">
+          <h4 style="margin-bottom:.7rem;color:var(--g-dark)">Juniorprogrammet</h4>
+          <ul style="display:flex;flex-direction:column;gap:.5rem">
+            <li style="font-size:.88rem;color:var(--text-m)">✓ Instruktion af PGA-pro</li>
+            <li style="font-size:.88rem;color:var(--text-m)">✓ Juniorturneringer</li>
+            <li style="font-size:.88rem;color:var(--text-m)">✓ Sociale arrangementer</li>
+            <li style="font-size:.88rem;color:var(--text-m)">✓ Handicapregistrering</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: KVINDER & GOLF
+═══════════════════════════════════════════════ -->
+<div id="pg-kvinder-golf" class="pg">
+  <div class="page-hero"><h1>Kvinder &amp; Golf</h1><p>Dameudvalg og kvindeturneringer i EGC</p></div>
+  <div class="content-section"><div class="content-inner">
+    <div class="two-col">
+      <div>
+        <p class="lead">Dameudvalget i Ebeltoft Golf Club arrangerer en lang række aktiviteter for kvindelige golfspillere – fra sociale golfdage til seriøse turneringer.</p>
+        <div class="card mb-2">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Tirsdag eftermiddagsdamer</h4>
+          <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">Ugentlig damedag med hyggeligt spil og fællesskab. Se programmet:
+            <a href="https://ebeltoft-golfclub.dk/wp-content/uploads/2024/tirsdag-damer.pdf" target="_blank" rel="noopener" style="color:var(--g-light)">Hent program (PDF)</a>
+          </p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Dameudvalget</h4>
+          <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">Kontakt dameudvalget via sekretariatet: <a href="tel:+4571781006">71 78 10 06</a></p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: MÆND & GOLF
+═══════════════════════════════════════════════ -->
+<div id="pg-maend-golf" class="pg">
+  <div class="page-hero"><h1>Mænd &amp; Golf</h1><p>Herreudvalg og herreturneringer i EGC</p></div>
+  <div class="content-section"><div class="content-inner">
+    <p class="lead">Herreudvalget arrangerer ugentlige golfdage og turneringer for mandlige medlemmer i alle niveauer.</p>
+    <div class="card mb-2">
+      <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Klub 37+</h4>
+      <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">For herremedlemmer over 37 år. Spil og socialt samvær efter kl. 11 i weekenden.
+        <a href="https://ebeltoft-golfclub.dk/wp-content/uploads/2024/klub37-program.pdf" target="_blank" rel="noopener" style="color:var(--g-light)">Hent program (PDF)</a>
+      </p>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: TRÆNING
+═══════════════════════════════════════════════ -->
+<div id="pg-traening" class="pg">
+  <div class="page-hero"><h1>Træning</h1><p>Forbedre dit spil med vores PGA-uddannede pro</p></div>
+  <div class="content-section"><div class="content-inner">
+    <div class="two-col">
+      <div>
+        <p class="lead">EGC tilbyder træning for alle niveauer – fra begynder til erfaren golfspiller. Vores pro giver individuelle timer og holdundervisning.</p>
+        <div class="card mb-2">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Individuelle timer</h4>
+          <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">En-til-en undervisning med vores pro. Tilpasses dit niveau og dine mål.</p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Holdundervisning</h4>
+          <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">Undervisning i små hold – effektivt og socialt. Tilmelding via sekretariatet.</p>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="goTo('pro')">Kontakt vores pro</button>
+        <div class="card mt-3">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Øvebane</h4>
+          <p style="font-size:.88rem;line-height:1.6;color:var(--text-m)">EGC har drivingrange og puttinggreen til rådighed for alle medlemmer og gæster.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- PAGE: PRO -->
+<div id="pg-pro" class="pg">
+  <div class="page-hero"><h1>Vores Pro</h1><p>PGA-uddannet golfprofessional</p></div>
+  <div class="content-section"><div class="content-inner">
+    <p class="lead">EGC's PGA-uddannede pro tilbyder undervisning for alle niveauer og er behjælpelig med alt fra begynderkurser til avanceret tekniktræning.</p>
+    <div class="info-box">Book tid med proen via sekretariatet: <a href="tel:+4571781006">71 78 10 06</a></div>
+  </div></div>
+</div>
+
+<!-- PAGE: BEGYNDER -->
+<div id="pg-begynder" class="pg">
+  <div class="page-hero"><h1>Begyndere</h1><p>Kom i gang med golf</p></div>
+  <div class="content-section"><div class="content-inner">
+    <p class="lead">Ebeltoft Golf Club byder begyndere velkommen. Vi tilbyder kurser, instruktion og en tryg start på din golfkarriere.</p>
+    <div class="info-box">Kontakt sekretariatet for at komme i gang: <a href="tel:+4571781006">71 78 10 06</a></div>
+  </div></div>
+</div>
+
+<!-- PAGE: MAKKERBOERS -->
+<div id="pg-makkerboers" class="pg">
+  <div class="page-hero"><h1>Makkerboers</h1><p>Find en golfmakker</p></div>
+  <div class="content-section"><div class="content-inner">
+    <p class="lead">Leder du efter en makker til spil? Brug vores makkerboers-funktion til at finde en spiller på dit niveau.</p>
+    <div class="info-box">Kontakt sekretariatet for at tilmelde dig makkerboers-systemet: <a href="tel:+4571781006">71 78 10 06</a></div>
+  </div></div>
+</div>
+
+<!-- PAGE: HISTORIE -->
+<div id="pg-historie" class="pg">
+  <div class="page-hero"><h1>Klubbens Historie</h1><p>Ebeltoft Golf Clubs rødder og udvikling</p></div>
+  <div class="content-section"><div class="content-inner">
+    <p class="lead">Ebeltoft Golf Club har en lang og stolt historie i Mols Bjerge. Klubben er stiftet og har vokset sig til en af Østjyllands smukkeste golfbaner.</p>
+    <div class="info-box">Se historiske dokumenter og referater i <a onclick="goTo('klubarkiv')" style="color:var(--g-light);cursor:pointer">Klubarkivet</a>.</div>
+  </div></div>
+</div>
+
+<!-- PAGE: KLUBARKIV -->
+<div id="pg-klubarkiv" class="pg">
+  <div class="page-hero"><h1>Klubarkiv</h1><p>Historiske dokumenter og referater</p></div>
+  <div class="content-section"><div class="content-inner">
+    <h2 style="font-size:1.6rem;color:var(--g-dark);margin-bottom:1rem">Bestyrelsesreferater</h2>
+    <p style="color:var(--text-m);margin-bottom:1.5rem">Referater fra generalforsamlinger og bestyrelsesmøder.</p>
+    <div id="arkiv-referater">
+      <p class="empty-state">Referater hentes fra administrationspanelet.</p>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: KONTAKT
+═══════════════════════════════════════════════ -->
+<div id="pg-kontakt" class="pg">
+  <div class="page-hero"><h1 data-i18n="nav_contact">Kontakt</h1><p>Vi er klar til at hjælpe dig</p></div>
+  <div class="content-section"><div class="content-inner">
+    <div class="two-col">
+      <div>
+        <span class="section-eyebrow">Find os</span>
+        <h2 style="font-size:1.8rem;margin-bottom:1.5rem;color:var(--g-dark)">Ebeltoft Golf Club</h2>
+        <div class="card mb-2">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Adresse</h4>
+          <p style="font-size:.9rem;line-height:1.8;color:var(--text-m)">
+            Gl. Egholmvej 1<br>8400 Ebeltoft<br>Danmark
+          </p>
+        </div>
+        <div class="card mb-2">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Sekretariat</h4>
+          <p style="font-size:.9rem;line-height:1.8;color:var(--text-m)">
+            Tlf.: <a href="tel:+4571781006">71 78 10 06</a><br>
+            E-mail: <a href="mailto:sekretariat@ebeltoft-golfclub.dk">sekretariat@ebeltoft-golfclub.dk</a>
+          </p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom:.5rem;color:var(--g-dark)">Café To</h4>
+          <p style="font-size:.9rem;line-height:1.8;color:var(--text-m)">
+            Tlf.: <a href="tel:+4571781006">71 78 10 06</a>
+          </p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h4 style="margin-bottom:.7rem;color:var(--g-dark)">Åbningstider Sekretariat</h4>
+          <p style="font-size:.9rem;line-height:1.8;color:var(--text-m)">
+            Mandag: 09:00 – 15:00<br>
+            Tirsdag – Fredag: 09:00 – 15:00<br>
+            Weekend: Lukket (ring venligst i hverdage)
+          </p>
+          <div class="info-box mt-2" style="font-size:.82rem">
+            Spørgsmål om booking og greenfee: Book online via GolfBox. Sekretariatet besvarer spørgsmål på hverdage.
+          </div>
+        </div>
+        <div style="margin-top:1rem;border-radius:var(--radius);overflow:hidden;height:220px;background:var(--sand);display:flex;align-items:center;justify-content:center">
+          <a href="https://maps.google.com/?q=Gl.+Egholmvej+1,+8400+Ebeltoft" target="_blank" rel="noopener" class="btn btn-green">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Åbn i Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ADMIN PANEL
+═══════════════════════════════════════════════ -->
+<div id="pg-admin" class="pg" style="background:var(--sand)">
+  <!-- Login -->
+  <div id="admin-login-screen">
+    <div class="admin-login-box" style="margin-top:5rem">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--g-light)" stroke-width="1.5" style="margin:0 auto 1rem" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <h2 style="font-size:1.5rem;margin-bottom:.5rem;color:var(--g-dark)" data-i18n="admin_login">Admin-adgang</h2>
+      <p style="font-size:.85rem;color:var(--text-l);margin-bottom:1.5rem">Log ind med dit administratoradgangskode</p>
+      <div class="form-group">
+        <input type="password" id="admin-pwd" class="form-control" placeholder="Adgangskode" aria-label="Adgangskode" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="adminLogin()" data-i18n="admin_login_btn">Log ind</button>
+      <div id="admin-login-error" class="form-error mt-1" style="display:none" aria-live="polite">Forkert adgangskode</div>
+    </div>
+  </div>
+
+  <!-- Panel -->
+  <div id="admin-panel-screen" style="display:none">
+    <div class="admin-panel-inner">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem">
+        <h1 style="font-size:1.8rem;color:var(--g-dark)">Admin Panel</h1>
+        <button class="btn btn-outline btn-sm" onclick="adminLogout()" style="border-color:var(--g-dark);color:var(--g-dark)" data-i18n="admin_logout">Log ud</button>
+      </div>
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab active" role="tab" aria-selected="true" onclick="showAdminTab('banestatus')">Banestatus</button>
+        <button class="admin-tab" role="tab" onclick="showAdminTab('infobar')">Infobar</button>
+        <button class="admin-tab" role="tab" onclick="showAdminTab('popup')">Pop-up</button>
+        <button class="admin-tab" role="tab" onclick="showAdminTab('events-admin')">Arrangementer</button>
+        <button class="admin-tab" role="tab" onclick="showAdminTab('volunteers-admin')">Frivillige</button>
+        <button class="admin-tab" role="tab" onclick="showAdminTab('tournaments-admin')">Turneringer</button>
+        <button class="admin-tab" role="tab" onclick="showAdminTab('registrations')">Tilmeldinger</button>
+      </div>
+
+      <!-- Banestatus -->
+      <div class="admin-tab-panel active" id="admin-tab-banestatus">
+        <h3 style="margin-bottom:1rem;color:var(--g-dark)">Opdater banestatus</h3>
+        <div class="admin-form">
+          <div>
+            <label>Status</label>
+            <select id="admin-status-value" class="form-control">
+              <option value="open">Åben</option>
+              <option value="closed">Lukket</option>
+              <option value="limited">Begrænset adgang</option>
+              <option value="unknown">Ukendt</option>
+            </select>
+          </div>
+          <div>
+            <label>Beskrivelse (valgfri)</label>
+            <input type="text" id="admin-status-note" class="form-control" placeholder="f.eks. Lukket pga. frost på greens">
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" onclick="adminSaveCourseStatus()" data-i18n="admin_save">Gem status</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infobar -->
+      <div class="admin-tab-panel" id="admin-tab-infobar">
+        <h3 style="margin-bottom:1rem;color:var(--g-dark)">Scrollende infobar</h3>
+        <div class="admin-form">
+          <div>
+            <label>Tekst (vises i infobar)</label>
+            <textarea id="admin-infobar-text" class="form-control" placeholder="f.eks. 🏌️ Turnering lørdag kl. 10 · Tilmeld dig nu · Café To åben søndag fra 09:00"></textarea>
+          </div>
+          <div class="admin-form-row">
+            <div>
+              <label>Vises fra (dato/tid)</label>
+              <input type="datetime-local" id="admin-infobar-start" class="form-control">
+            </div>
+            <div>
+              <label>Vises til (dato/tid)</label>
+              <input type="datetime-local" id="admin-infobar-end" class="form-control">
+            </div>
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="admin-infobar-status" class="form-control">
+              <option value="published">Publiceret</option>
+              <option value="draft">Kladde</option>
+            </select>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-green" onclick="adminPreviewInfobar()">Forhåndsvisning</button>
+            <button class="btn btn-primary" onclick="adminSaveInfobar()">Gem og publicer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popup -->
+      <div class="admin-tab-panel" id="admin-tab-popup">
+        <h3 style="margin-bottom:1rem;color:var(--g-dark)">Pop-up besked</h3>
+        <div class="admin-form">
+          <div>
+            <label>Titel</label>
+            <input type="text" id="admin-popup-title" class="form-control" placeholder="Pop-up overskrift">
+          </div>
+          <div>
+            <label>Brødtekst</label>
+            <textarea id="admin-popup-body" class="form-control" placeholder="Pop-up indhold..."></textarea>
+          </div>
+          <div class="admin-form-row">
+            <div>
+              <label>Vises fra</label>
+              <input type="datetime-local" id="admin-popup-start" class="form-control">
+            </div>
+            <div>
+              <label>Vises til</label>
+              <input type="datetime-local" id="admin-popup-end" class="form-control">
+            </div>
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="admin-popup-status" class="form-control">
+              <option value="published">Publiceret</option>
+              <option value="draft">Kladde</option>
+            </select>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" onclick="adminSavePopup()">Gem pop-up</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events admin -->
+      <div class="admin-tab-panel" id="admin-tab-events-admin">
+        <h3 style="margin-bottom:1rem;color:var(--g-dark)">Arrangement</h3>
+        <div class="admin-form" id="admin-event-form">
+          <input type="hidden" id="admin-event-id">
+          <div>
+            <label>Titel</label>
+            <input type="text" id="admin-event-title" class="form-control" placeholder="Arrangementstitel">
+          </div>
+          <div>
+            <label>Beskrivelse</label>
+            <textarea id="admin-event-desc" class="form-control" placeholder="Beskrivelse af arrangementet..."></textarea>
+          </div>
+          <div class="admin-form-row">
+            <div>
+              <label>Dato og tidspunkt</label>
+              <input type="datetime-local" id="admin-event-date" class="form-control">
+            </div>
+            <div>
+              <label>Tilmeldingsfrist</label>
+              <input type="datetime-local" id="admin-event-deadline" class="form-control">
+            </div>
+          </div>
+          <div class="admin-form-row">
+            <div>
+              <label>Max tilmeldinger (0 = ubegrænset)</label>
+              <input type="number" id="admin-event-max" class="form-control" value="0" min="0">
+            </div>
+            <div>
+              <label>Sted</label>
+              <input type="text" id="admin-event-location" class="form-control" placeholder="f.eks. Klubhuset">
+            </div>
+          </div>
+          <div class="admin-form-row">
+            <div>
+              <label>Publiceres fra</label>
+              <input type="datetime-local" id="admin-event-publish-from" class="form-control">
+            </div>
+            <div>
+              <label>Fjernes automatisk efter</label>
+              <input type="datetime-local" id="admin-event-expires" class="form-control">
+            </div>
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="admin-event-status" class="form-control">
+              <option value="published">Publiceret</option>
+              <option value="draft">Kladde</option>
+            </select>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" onclick="adminSaveEvent()">Gem arrangement</button>
+            <button class="btn" onclick="adminClearEventForm()" style="background:rgba(0,0,0,.08)">Ryd</button>
+          </div>
+        </div>
+        <div id="admin-events-table-wrap" class="mt-4">
+          <h4 style="margin-bottom:.7rem;color:var(--g-dark)">Eksisterende arrangementer</h4>
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+      <!-- Volunteers admin -->
+      <div class="admin-tab-panel" id="admin-tab-volunteers-admin">
+        <h3 style="margin-bottom:1rem;color:var(--g-dark)">Frivillig opgave</h3>
+        <div class="admin-form">
+          <input type="hidden" id="admin-vol-id">
+          <div>
+            <label>Opgavetitel</label>
+            <input type="text" id="admin-vol-title" class="form-control" placeholder="f.eks. Hjælp til turnering">
+          </div>
+          <div>
+            <label>Beskrivelse</label>
+            <textarea id="admin-vol-desc" class="form-control" placeholder="Beskriv opgaven..."></textarea>
+          </div>
+          <div class="admin-form-row">
+            <div>
+              <label>Dato</label>
+              <input type="datetime-local" id="admin-vol-date" class="form-control">
+            </div>
+            <div>
+              <label>Kontaktperson</label>
+              <input type="text" id="admin-vol-contact" class="form-control" placeholder="Navn og tlf.">
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" onclick="adminSaveVolunteer()">Gem opgave</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tournaments admin -->
+      <div class="admin-tab-panel" id="admin-tab-tournaments-admin">
+        <h3 style="margin-bottom:1rem;color:var(--g-dark)">Turnering</h3>
+        <div class="admin-form">
+          <input type="hidden" id="admin-tourn-id">
+          <div>
+            <label>Turneringsnavn</label>
+            <input type="text" id="admin-tourn-title" class="form-control" placeholder="f.eks. Ebeltoft Open 2025">
+          </div>
+          <div>
+            <label>Beskrivelse</label>
+            <textarea id="admin-tourn-desc" class="form-control" placeholder="Detaljer om turneringen..."></textarea>
+          </div>
+          <div class="admin-form-row">
+            <div>
+              <label>Startdato</label>
+              <input type="date" id="admin-tourn-start" class="form-control">
+            </div>
+            <div>
+              <label>Slutdato (valgfri)</label>
+              <input type="date" id="admin-tourn-end" class="form-control">
+            </div>
+          </div>
+          <div>
+            <label>GolfBox-link (valgfri)</label>
+            <input type="url" id="admin-tourn-link" class="form-control" placeholder="https://www.golfbox.dk/...">
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" onclick="adminSaveTournament()">Gem turnering</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registrations -->
+      <div class="admin-tab-panel" id="admin-tab-registrations">
+        <h3 style="margin-bottom:1rem;color:var(--g-dark)">Tilmeldinger</h3>
+        <div style="display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap">
+          <button class="btn btn-green btn-sm" onclick="adminExportRegistrations()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Eksporter CSV
+          </button>
+        </div>
+        <div id="admin-registrations-table">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER (global)
+═══════════════════════════════════════════════ -->
+<footer id="main-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Ebeltoft Golf Club</h4>
+        <p>Gl. Egholmvej 1<br>8400 Ebeltoft<br>Danmark</p>
+        <p style="margin-top:.7rem">
+          <a href="tel:+4571781006">71 78 10 06</a><br>
+          <a href="mailto:sekretariat@ebeltoft-golfclub.dk">sekretariat@ebeltoft-golfclub.dk</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Golfspillere</h4>
+        <a href="https://www.golfbox.dk" target="_blank" rel="noopener">Book tid i GolfBox</a>
+        <a onclick="goTo('greenfee')" style="cursor:pointer">Greenfee</a>
+        <a onclick="goTo('pay-and-play')" style="cursor:pointer">Pay &amp; Play</a>
+        <a onclick="goTo('golfamore')" style="cursor:pointer">GolfAmore</a>
+        <a onclick="goTo('bliv-medlem')" style="cursor:pointer">Bliv Medlem</a>
+      </div>
+      <div class="footer-col">
+        <h4>Klubliv</h4>
+        <a onclick="goTo('turneringer')" style="cursor:pointer">Turneringer</a>
+        <a onclick="goTo('arrangementer')" style="cursor:pointer">Arrangementer</a>
+        <a onclick="goTo('frivillig')" style="cursor:pointer">Frivillige</a>
+        <a onclick="goTo('junior')" style="cursor:pointer">Junior</a>
+        <a onclick="goTo('traening')" style="cursor:pointer">Træning</a>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <a onclick="goTo('cafe2')" style="cursor:pointer">Café To</a>
+        <a onclick="goTo('kontakt')" style="cursor:pointer">Kontakt</a>
+        <a onclick="goTo('historie')" style="cursor:pointer">Klubbens Historie</a>
+        <a onclick="goTo('admin')" style="cursor:pointer">Admin</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        &copy; <span id="copyright-year"></span> Ebeltoft Golf Club. <span data-i18n="footer_rights">Alle rettigheder forbeholdes.</span>
+      </div>
+      <div style="display:flex;gap:1rem">
+        <a onclick="showPrivacyPolicy()" style="cursor:pointer" data-i18n="footer_privacy">Privatlivspolitik</a>
+        <a onclick="showCookieSettings()" style="cursor:pointer" data-i18n="footer_cookies">Cookies</a>
+      </div>
+      <div>
+        <span data-i18n="footer_dev">Website udviklet af</span> <a href="https://nordic-operations.dk" target="_blank" rel="noopener">Nordic Operations</a>
+        &nbsp;·&nbsp; EGC 2.0
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     CHATBOT FAB + WINDOW
+═══════════════════════════════════════════════ -->
+<button id="chat-fab" onclick="toggleChat()" aria-label="Åbn AI-assistent" aria-expanded="false">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+</button>
+
+<div id="chat-window" role="dialog" aria-label="EGC AI-assistent" aria-hidden="true">
+  <div class="chat-header">
+    <div class="chat-header-title">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <div>
+        <div class="chat-header-name">EGC Assistent</div>
+        <div class="chat-header-sub">AI-drevet golfguide</div>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()" aria-label="Luk chat">&times;</button>
+  </div>
+  <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Samtale"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" class="chat-input" placeholder="Spørg om EGC..." maxlength="300"
+      aria-label="Skriv din besked" onkeydown="if(event.key==='Enter')sendChatMsg()">
+    <button class="chat-send" onclick="sendChatMsg()" aria-label="Send besked">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="receipt-modal" role="dialog" aria-modal="true" aria-label="Tilmeldingskvittering">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h3 class="modal-title" data-i18n="events_receipt_title">Tilmelding bekræftet</h3>
+    <p class="modal-body" id="receipt-modal-body"></p>
+    <button class="btn btn-primary" onclick="closeModal('receipt-modal')">OK</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="popup-modal" role="dialog" aria-modal="true" aria-label="Meddelelse fra klubben">
+  <div class="modal-box" style="text-align:left">
+    <h3 class="popup-title" id="popup-modal-title"></h3>
+    <div class="popup-body" id="popup-modal-body"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <button class="btn btn-primary btn-sm" onclick="closeModal('popup-modal')">Luk</button>
+      <button class="popup-dismiss" onclick="dismissPopup()">Vis ikke igen</button>
+    </div>
+  </div>
+</div>
+
+<!-- PWA banners -->
+<div class="pwa-banner" id="pwa-install-banner" role="complementary" aria-label="Installer app">
+  <div class="pwa-banner-title" data-i18n="pwa_install_title">Installer EGC som app</div>
+  <div class="pwa-banner-body" data-i18n="pwa_install_body">Tilføj Ebeltoft Golf Club til din hjemmeskærm.</div>
+  <div class="pwa-banner-actions">
+    <button class="pwa-banner-btn primary" onclick="doPWAInstall()" data-i18n="pwa_install_btn">Installer</button>
+    <button class="pwa-banner-btn secondary" onclick="dismissInstall()" data-i18n="pwa_install_later">Senere</button>
+  </div>
+</div>
+
+<div class="pwa-banner" id="pwa-update-banner" style="bottom:5rem" role="complementary" aria-label="Opdatering tilgængelig">
+  <div class="pwa-banner-title" data-i18n="pwa_update_title">Ny version tilgængelig</div>
+  <div class="pwa-banner-body" data-i18n="pwa_update_body">EGC-appen er opdateret. Genindlæs for at se det nyeste.</div>
+  <div class="pwa-banner-actions">
+    <button class="pwa-banner-btn primary" onclick="location.reload()" data-i18n="pwa_update_btn">Genindlæs</button>
+  </div>
+</div>
+
+<!-- GDPR banner -->
+<div id="gdpr-banner" role="banner" aria-label="Cookie-samtykke">
+  <div class="gdpr-text">
+    Vi bruger cookies til at forbedre din oplevelse. Teknisk nødvendige cookies er altid aktive.
+    <a onclick="goTo('kontakt')" style="color:var(--gold-l);cursor:pointer"> Læs vores privatlivspolitik.</a>
+  </div>
+  <div class="gdpr-actions">
+    <button class="gdpr-btn accept" onclick="acceptGDPR(true)" data-i18n="gdpr_accept">Accepter alle</button>
+    <button class="gdpr-btn necessary" onclick="acceptGDPR(false)" data-i18n="gdpr_necessary">Kun nødvendige</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" role="alert" aria-live="assertive"></div>
+<script>
+/* ═══════════════════════════════════════════════
+   EGC 2.0 – CONFIGURATION
+═══════════════════════════════════════════════ */
+const CFG = {
+  APPS_SCRIPT_URL: 'INDSÆT_DIN_GOOGLE_APPS_SCRIPT_URL_HER',
+  WORKER_URL: 'INDSÆT_DIN_CLOUDFLARE_WORKER_URL_HER',
+  WEATHER_LAT: 56.1958,
+  WEATHER_LON: 10.6835,
+  WEATHER_CACHE_MIN: 30,
+  COURSE_STATUS_STALE_MIN: 240, // 4 hours
+  TIMEZONE: 'Europe/Copenhagen',
+  VERSION: '2.0.0',
+  GDPR_KEY: 'egc_gdpr_v2',
+  LANG_KEY: 'egc_lang',
+  POPUP_KEY: 'egc_popup_dismissed',
+  INSTALL_KEY: 'egc_pwa_install_dismissed',
+  ADMIN_TOKEN_KEY: 'egc_admin_token'
+};
+
+/* ═══════════════════════════════════════════════
+   i18n – LANGUAGE SYSTEM
+═══════════════════════════════════════════════ */
+let i18n = {};
+let currentLang = 'da';
+
+async function loadLang(lang) {
+  try {
+    const r = await fetch(`lang/${lang}.json`);
+    if (!r.ok) throw new Error();
+    i18n = await r.json();
+    currentLang = lang;
+    try { localStorage.setItem(CFG.LANG_KEY, lang); } catch(e) {}
+    applyTranslations();
+    updateHreflang(lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = i18n._meta?.dir || 'ltr';
+    // Update lang buttons
+    document.querySelectorAll('.nav-lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+  } catch(e) {
+    console.warn('i18n load failed for', lang);
+  }
+}
+
+function t(key) {
+  return i18n[key] || key;
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (i18n[key]) el.textContent = i18n[key];
+  });
+  // Update meta
+  if (i18n.meta_home_title) document.title = i18n.meta_home_title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && i18n.meta_home_desc) metaDesc.content = i18n.meta_home_desc;
+  // Chat placeholder
+  const chatInput = document.getElementById('chat-input');
+  if (chatInput && i18n.chat_placeholder) chatInput.placeholder = i18n.chat_placeholder;
+}
+
+function setLang(lang) {
+  loadLang(lang);
+  // Update URL param
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState({}, '', url);
+  if (window.innerWidth <= 1100) toggleMobileMenu(false);
+}
+
+function updateHreflang(lang) {
+  const page = new URL(location.href).searchParams.get('p') || '';
+  const base = 'https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/';
+  const langs = ['da','en','de'];
+  langs.forEach(l => {
+    let el = document.querySelector(`link[hreflang="${l}"]`);
+    if (!el) return;
+    const u = page ? `${base}?p=${page}&lang=${l}` : `${base}?lang=${l}`;
+    el.href = u;
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   SPA NAVIGATION
+═══════════════════════════════════════════════ */
+function goTo(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  // Show target
+  const target = document.getElementById('pg-' + pageId);
+  if (target) {
+    target.classList.add('on');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  // Update URL
+  const url = new URL(location.href);
+  if (pageId === 'forside') {
+    url.searchParams.delete('p');
+  } else {
+    url.searchParams.set('p', pageId);
+  }
+  history.pushState({page: pageId}, '', url);
+  // Close mobile menu
+  toggleMobileMenu(false);
+  // Update active state in nav
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  // Lazy-load page content
+  lazyLoadPage(pageId);
+  // Track admin
+  if (pageId === 'admin') initAdminPage();
+}
+
+function lazyLoadPage(pageId) {
+  if (pageId === 'arrangementer') loadEvents('full');
+  if (pageId === 'frivillig') loadVolunteers();
+  if (pageId === 'turneringer') loadTournaments();
+}
+
+function handlePopstate(e) {
+  const p = new URL(location.href).searchParams.get('p') || 'forside';
+  goTo(p);
+}
+window.addEventListener('popstate', handlePopstate);
+
+/* ═══════════════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════════════ */
+function toggleMobileMenu(force) {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('hamburger-btn');
+  const isOpen = menu.classList.contains('open');
+  const shouldOpen = force !== undefined ? force : !isOpen;
+  menu.classList.toggle('open', shouldOpen);
+  btn.classList.toggle('open', shouldOpen);
+  btn.setAttribute('aria-expanded', shouldOpen);
+  menu.setAttribute('aria-hidden', !shouldOpen);
+  document.body.style.overflow = shouldOpen ? 'hidden' : '';
+}
+
+/* ═══════════════════════════════════════════════
+   NAVBAR SCROLL
+═══════════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 50);
+}, {passive: true});
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════ */
+function initScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.scroll-reveal').forEach(el => obs.observe(el));
+}
+
+/* ═══════════════════════════════════════════════
+   DATE MANAGEMENT (Copenhagen timezone)
+═══════════════════════════════════════════════ */
+function nowCPH() {
+  return new Date(new Date().toLocaleString('en-US', {timeZone: CFG.TIMEZONE}));
+}
+
+function isActive(item) {
+  const now = nowCPH();
+  if (item.publishFrom && new Date(item.publishFrom) > now) return false;
+  if (item.expiresAt && new Date(item.expiresAt) < now) return false;
+  if (item.status && item.status !== 'published') return false;
+  return true;
+}
+
+function isFuture(dateStr) {
+  return new Date(dateStr) > nowCPH();
+}
+
+function formatDateDK(dateStr) {
+  if (!dateStr) return '';
+  try {
+    return new Date(dateStr).toLocaleDateString('da-DK', {
+      day: 'numeric', month: 'long', year: 'numeric',
+      timeZone: CFG.TIMEZONE
+    });
+  } catch(e) { return dateStr; }
+}
+
+function formatDateTimeDK(dateStr) {
+  if (!dateStr) return '';
+  try {
+    return new Date(dateStr).toLocaleString('da-DK', {
+      day: 'numeric', month: 'long', year: 'numeric',
+      hour: '2-digit', minute: '2-digit',
+      timeZone: CFG.TIMEZONE
+    });
+  } catch(e) { return dateStr; }
+}
+
+/* ═══════════════════════════════════════════════
+   APPS SCRIPT API
+═══════════════════════════════════════════════ */
+async function apiGet(action) {
+  if (!CFG.APPS_SCRIPT_URL || CFG.APPS_SCRIPT_URL.startsWith('INDSÆT')) {
+    throw new Error('Apps Script URL ikke konfigureret');
+  }
+  const url = `${CFG.APPS_SCRIPT_URL}?action=${action}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('API fejl: ' + r.status);
+  return r.json();
+}
+
+async function apiPost(action, data) {
+  if (!CFG.APPS_SCRIPT_URL || CFG.APPS_SCRIPT_URL.startsWith('INDSÆT')) {
+    throw new Error('Apps Script URL ikke konfigureret');
+  }
+  const r = await fetch(CFG.APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action, ...data})
+  });
+  if (!r.ok) throw new Error('API fejl: ' + r.status);
+  return r.json();
+}
+
+/* ═══════════════════════════════════════════════
+   WEATHER
+═══════════════════════════════════════════════ */
+const WEATHER_CACHE_KEY = 'egc_weather_cache';
+
+function getWMOIcon(wmo) {
+  if (wmo <= 1) return '☀️';
+  if (wmo <= 3) return '⛅';
+  if (wmo <= 48) return '🌫️';
+  if (wmo <= 67) return '🌧️';
+  if (wmo <= 77) return '🌨️';
+  if (wmo <= 82) return '🌦️';
+  if (wmo <= 99) return '⛈️';
+  return '🌡️';
+}
+
+async function loadWeather() {
+  // Check cache
+  try {
+    const cached = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || '{}');
+    if (cached.ts && Date.now() - cached.ts < CFG.WEATHER_CACHE_MIN * 60000) {
+      renderWeather(cached.data);
+      return;
+    }
+  } catch(e) {}
+
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${CFG.WEATHER_LAT}&longitude=${CFG.WEATHER_LON}&hourly=temperature_2m,precipitation_probability,precipitation,windspeed_10m,windgusts_10m,weathercode&forecast_days=1&timezone=Europe%2FCopenhagen&models=best_match`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error();
+    const data = await r.json();
+    try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ts: Date.now(), data})); } catch(e) {}
+    renderWeather(data);
+  } catch(e) {
+    document.getElementById('forecast-row').innerHTML = `<p class="empty-state">${t('weather_error') || 'Vejrdata ikke tilgængeligt'}</p>`;
+  }
+}
+
+function renderWeather(data) {
+  const h = data.hourly;
+  const now = nowCPH();
+  const nowH = now.getHours();
+  // Show next 5 hours
+  const times = h.time || [];
+  const items = [];
+  for (let i = 0; i < times.length && items.length < 5; i++) {
+    const t = new Date(times[i] + ':00');
+    if (t.getHours() >= nowH && t.toDateString() === now.toDateString()) {
+      items.push({
+        time: t.toLocaleTimeString('da-DK', {hour:'2-digit',minute:'2-digit',timeZone:CFG.TIMEZONE}),
+        temp: Math.round(h.temperature_2m[i]),
+        precip: h.precipitation_probability[i],
+        wind: Math.round(h.windspeed_10m[i]),
+        gusts: Math.round(h.windgusts_10m[i]),
+        wmo: h.weathercode[i]
+      });
+    }
+  }
+
+  document.getElementById('weather-updated-text').textContent =
+    `${t('weather_updated') || 'Opdateret'}: ${now.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'})}`;
+
+  if (items.length === 0) {
+    document.getElementById('forecast-row').innerHTML = '<p class="empty-state">Ingen vejrdata for i dag</p>';
+    return;
+  }
+
+  document.getElementById('forecast-row').innerHTML = items.map(item => `
+    <div class="forecast-item">
+      <div class="forecast-time">${item.time}</div>
+      <div class="forecast-icon">${getWMOIcon(item.wmo)}</div>
+      <div class="forecast-temp">${item.temp}°C</div>
+      <div class="forecast-detail">💧 ${item.precip}%</div>
+      <div class="forecast-detail">💨 ${item.wind} km/t</div>
+      ${item.gusts > item.wind + 5 ? `<div class="forecast-detail" style="color:#ffb74d">Vindstød ${item.gusts}</div>` : ''}
+    </div>
+  `).join('');
+
+  // Update shortcut card
+  const scStatus = document.getElementById('sc-weather-status');
+  if (scStatus && items[0]) {
+    scStatus.textContent = `${items[0].temp}°C · ${getWMOIcon(items[0].wmo)}`;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   COURSE STATUS
+═══════════════════════════════════════════════ */
+async function loadCourseStatus() {
+  try {
+    const data = await apiGet('getPublicStatus');
+    renderCourseStatus(data);
+  } catch(e) {
+    renderCourseStatus({status:'unknown', note:'', updatedAt: null});
+  }
+}
+
+function renderCourseStatus(data) {
+  const box = document.getElementById('course-status-box');
+  const val = document.getElementById('course-status-value');
+  const note = document.getElementById('course-status-note');
+  const stale = document.getElementById('course-status-stale');
+
+  const statusMap = {
+    open: {cls:'open', text: t('course_open') || 'Banen er ÅBEN'},
+    closed: {cls:'closed', text: t('course_closed') || 'Banen er LUKKET'},
+    limited: {cls:'limited', text: t('course_limited') || 'Begrænset adgang'},
+    unknown: {cls:'unknown', text: t('course_unknown') || 'Banestatus ukendt – kontakt sekretariatet'}
+  };
+
+  const s = statusMap[data.status] || statusMap.unknown;
+  box.className = `course-status-box ${s.cls}`;
+  val.className = `course-status-value ${s.cls}`;
+  val.textContent = s.text;
+  note.textContent = data.note || '';
+
+  // Check staleness
+  const isStale = !data.updatedAt ||
+    (Date.now() - new Date(data.updatedAt).getTime()) > CFG.COURSE_STATUS_STALE_MIN * 60000;
+  stale.classList.toggle('hidden', !isStale);
+}
+
+/* ═══════════════════════════════════════════════
+   INFO BAR
+═══════════════════════════════════════════════ -->
+async function loadInfobar() {
+  try {
+    const data = await apiGet('getPublicInfobar');
+    if (data && data.text && isActive(data)) {
+      const bar = document.getElementById('info-bar');
+      const track = document.getElementById('info-bar-track');
+      track.textContent = data.text + '   ·   ' + data.text; // repeat for seamless scroll
+      bar.classList.add('visible');
+      document.body.classList.add('has-infobar');
+    }
+  } catch(e) {}
+}
+
+/* ═══════════════════════════════════════════════
+   POPUP
+═══════════════════════════════════════════════ */
+async function loadPopup() {
+  try {
+    const data = await apiGet('getPublicPopup');
+    if (!data || !data.title) return;
+    if (!isActive(data)) return;
+    // Check dismissal
+    try {
+      const dismissed = JSON.parse(localStorage.getItem(CFG.POPUP_KEY) || '{}');
+      if (dismissed[data.id] && dismissed[data.id] > Date.now()) return;
+    } catch(e) {}
+    // Show after 2s
+    setTimeout(() => {
+      document.getElementById('popup-modal-title').textContent = data.title;
+      document.getElementById('popup-modal-body').textContent = data.body;
+      document.getElementById('popup-modal').dataset.popupId = data.id;
+      openModal('popup-modal');
+    }, 2000);
+  } catch(e) {}
+}
+
+function dismissPopup() {
+  const id = document.getElementById('popup-modal').dataset.popupId;
+  if (id) {
+    try {
+      const d = JSON.parse(localStorage.getItem(CFG.POPUP_KEY) || '{}');
+      d[id] = Date.now() + 7 * 24 * 60 * 60 * 1000; // 7 days
+      localStorage.setItem(CFG.POPUP_KEY, JSON.stringify(d));
+    } catch(e) {}
+  }
+  closeModal('popup-modal');
+}
+
+/* ═══════════════════════════════════════════════
+   EVENTS
+═══════════════════════════════════════════════ */
+let eventsCache = null;
+
+async function loadEvents(mode = 'fp') {
+  try {
+    const data = eventsCache || await apiGet('getPublicEvents');
+    eventsCache = data;
+    const now = nowCPH();
+    const upcoming = (data.events || []).filter(e => isActive(e) && isFuture(e.date));
+    const past = (data.events || []).filter(e => !isFuture(e.date)).slice(-5);
+
+    if (mode === 'fp') {
+      renderEventsGrid('fp-events-grid', upcoming.slice(0,3));
+    } else {
+      renderEventsGrid('events-grid-full', upcoming);
+      if (past.length) {
+        document.getElementById('events-archive-section').style.display = 'block';
+        renderEventsGrid('events-archive-grid', past, true);
+      }
+    }
+  } catch(e) {
+    const grid = document.getElementById(mode === 'fp' ? 'fp-events-grid' : 'events-grid-full');
+    if (grid) grid.innerHTML = `<p class="empty-state">${t('events_none') || 'Ingen kommende arrangementer'}</p>`;
+  }
+}
+
+function renderEventsGrid(containerId, events, isPast = false) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  if (!events || events.length === 0) {
+    grid.innerHTML = `<p class="empty-state">${t('events_none') || 'Ingen kommende arrangementer'}</p>`;
+    return;
+  }
+
+  grid.innerHTML = events.map(ev => {
+    const d = new Date(ev.date);
+    const day = d.getDate();
+    const month = d.toLocaleDateString('da-DK', {month:'short'});
+    const deadlinePassed = ev.deadline && new Date(ev.deadline) < nowCPH();
+    const registrations = ev.registrationCount || 0;
+    const isFull = ev.maxParticipants > 0 && registrations >= ev.maxParticipants;
+    const userReg = isUserRegistered(ev.id);
+
+    return `
+      <article class="event-card">
+        <div style="display:flex;gap:.7rem;align-items:flex-start">
+          <div class="event-date-badge">
+            <span class="day">${day}</span>
+            <span class="month">${month}</span>
+          </div>
+          <div style="flex:1">
+            <h3 class="event-title">${escHtml(ev.title)}</h3>
+            <div class="event-meta">
+              ${ev.location ? `📍 ${escHtml(ev.location)}<br>` : ''}
+              🕐 ${formatDateTimeDK(ev.date)}
+              ${ev.maxParticipants > 0 ? `<br>👥 ${registrations}/${ev.maxParticipants} tilmeldte` : ''}
+              ${ev.deadline ? `<br>⏰ Frist: ${formatDateTimeDK(ev.deadline)}` : ''}
+            </div>
+          </div>
+        </div>
+        ${ev.description ? `<p style="font-size:.82rem;color:var(--text-m);margin:.4rem 0 .8rem;line-height:1.5">${escHtml(ev.description)}</p>` : ''}
+        <div class="event-actions">
+          ${isPast ? '' : isFull ? `<span class="event-full-badge">${t('events_full') || 'Fuldt booket'}</span>` :
+            deadlinePassed ? `<span class="event-full-badge" style="background:#fff3e0;color:#e65100">${t('events_deadline_passed') || 'Tilmeldingsfrist udløbet'}</span>` :
+            userReg ?
+              `<button class="btn btn-sm btn-danger" onclick="unregisterEvent('${ev.id}','${escHtml(ev.title)}')">${t('events_unregister') || 'Frameld'}</button>` :
+              `<button class="btn btn-sm btn-primary" onclick="registerEvent('${ev.id}','${escHtml(ev.title)}')">${t('events_register') || 'Tilmeld'}</button>`
+          }
+          ${!isPast ? `<button class="btn btn-sm" style="background:rgba(0,0,0,.07)" onclick="addToCalendar('${ev.id}','${escHtml(ev.title)}','${ev.date}','${escHtml(ev.location||'Ebeltoft Golf Club')}')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Kalender
+          </button>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// Registration – stored locally per session for no-login UX
+// Real double-booking prevention via Apps Script
+let sessionRegistrations = {};
+try { sessionRegistrations = JSON.parse(sessionStorage.getItem('egc_regs') || '{}'); } catch(e) {}
+
+function isUserRegistered(eventId) {
+  return !!sessionRegistrations[eventId];
+}
+
+async function registerEvent(eventId, eventTitle) {
+  if (isUserRegistered(eventId)) {
+    showToast(t('events_duplicate') || 'Allerede tilmeldt', 'info');
+    return;
+  }
+  const name = prompt('Dit navn:');
+  if (!name || !name.trim()) return;
+  const email = prompt('Din e-mail:');
+  if (!email || !email.trim()) return;
+
+  try {
+    const res = await apiPost('register', {eventId, name: name.trim(), email: email.trim()});
+    if (res.error === 'duplicate') {
+      showToast(t('events_duplicate') || 'Allerede tilmeldt', 'info');
+      return;
+    }
+    if (res.error === 'full') {
+      showToast(t('events_full') || 'Arrangementet er fuldt booket', 'error');
+      return;
+    }
+    sessionRegistrations[eventId] = {name, email, ts: Date.now()};
+    try { sessionStorage.setItem('egc_regs', JSON.stringify(sessionRegistrations)); } catch(e) {}
+    // Show receipt
+    document.getElementById('receipt-modal-body').textContent = `${t('events_receipt_body') || 'Du er tilmeldt'}: ${eventTitle}. Bekræftelse sendt til ${email}.`;
+    openModal('receipt-modal');
+    eventsCache = null; // invalidate cache
+    loadEvents(document.getElementById('pg-arrangementer').classList.contains('on') ? 'full' : 'fp');
+  } catch(e) {
+    showToast('Tilmelding fejlede – prøv igen', 'error');
+  }
+}
+
+async function unregisterEvent(eventId, eventTitle) {
+  if (!confirm(`Vil du framelde dig "${eventTitle}"?`)) return;
+  const reg = sessionRegistrations[eventId];
+  if (!reg) return;
+  try {
+    await apiPost('unregister', {eventId, email: reg.email});
+    delete sessionRegistrations[eventId];
+    try { sessionStorage.setItem('egc_regs', JSON.stringify(sessionRegistrations)); } catch(e) {}
+    showToast('Frameldt ' + eventTitle, 'success');
+    eventsCache = null;
+    loadEvents(document.getElementById('pg-arrangementer').classList.contains('on') ? 'full' : 'fp');
+  } catch(e) {
+    showToast('Framelding fejlede', 'error');
+  }
+}
+
+function addToCalendar(id, title, dateStr, location) {
+  const d = new Date(dateStr);
+  const fmt = d => d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  const end = new Date(d.getTime() + 2 * 60 * 60 * 1000); // +2h
+  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(d)}/${fmt(end)}&location=${encodeURIComponent(location)}&details=${encodeURIComponent('Ebeltoft Golf Club arrangement')}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+/* ═══════════════════════════════════════════════
+   VOLUNTEERS
+═══════════════════════════════════════════════ */
+async function loadVolunteers() {
+  const list = document.getElementById('volunteer-list');
+  if (!list) return;
+  try {
+    const data = await apiGet('getPublicVolunteers');
+    const tasks = (data.volunteers || []).filter(v => isActive(v) && isFuture(v.date));
+    if (!tasks.length) {
+      list.innerHTML = `<p class="empty-state">${t('volunteer_none') || 'Ingen åbne frivilligopgaver'}</p>`;
+      return;
+    }
+    list.innerHTML = tasks.map(v => `
+      <div class="volunteer-card">
+        <div class="volunteer-title">${escHtml(v.title)}</div>
+        <div class="volunteer-meta">📅 ${formatDateDK(v.date)}${v.contact ? `<br>📞 ${escHtml(v.contact)}` : ''}</div>
+        ${v.description ? `<p style="font-size:.82rem;color:var(--text-m);margin:.4rem 0">${escHtml(v.description)}</p>` : ''}
+        <button class="btn btn-sm btn-green" onclick="signupVolunteer('${v.id}','${escHtml(v.title)}')">
+          ${t('volunteer_register') || 'Tilmeld dig'}
+        </button>
+      </div>
+    `).join('');
+  } catch(e) {
+    list.innerHTML = `<p class="empty-state">Kunne ikke hente frivilligopgaver. Kontakt sekretariatet.</p>`;
+  }
+}
+
+async function signupVolunteer(taskId, taskTitle) {
+  const name = prompt('Dit navn:');
+  if (!name || !name.trim()) return;
+  const email = prompt('Din e-mail:');
+  if (!email || !email.trim()) return;
+  try {
+    await apiPost('volunteerSignup', {taskId, name: name.trim(), email: email.trim()});
+    showToast(`Tilmeldt: ${taskTitle}`, 'success');
+  } catch(e) {
+    showToast('Tilmelding fejlede – prøv igen', 'error');
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   TOURNAMENTS
+═══════════════════════════════════════════════ */
+async function loadTournaments() {
+  const list = document.getElementById('tournaments-list');
+  if (!list) return;
+  try {
+    const data = await apiGet('getPublicTournaments');
+    const tours = (data.tournaments || []).filter(t => isActive(t));
+    if (!tours.length) {
+      list.innerHTML = '<p class="empty-state">Ingen turneringer i øjeblikket</p>';
+      return;
+    }
+    list.innerHTML = `<div class="table-responsive"><table class="data-table"><thead><tr><th>Turnering</th><th>Dato</th><th>Link</th></tr></thead><tbody>
+      ${tours.map(t => `<tr>
+        <td><strong>${escHtml(t.title)}</strong>${t.description ? `<br><small style="color:var(--text-l)">${escHtml(t.description)}</small>` : ''}</td>
+        <td>${formatDateDK(t.startDate)}${t.endDate && t.endDate !== t.startDate ? ` – ${formatDateDK(t.endDate)}` : ''}</td>
+        <td>${t.link ? `<a href="${t.link}" target="_blank" rel="noopener" style="color:var(--g-light)">GolfBox →</a>` : '–'}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+  } catch(e) {
+    list.innerHTML = '<p class="empty-state">Kunne ikke hente turneringer</p>';
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   CHATBOT
+═══════════════════════════════════════════════ */
+let chatOpen = false;
+let chatHistory = [];
+let chatRateMin = 0;
+let chatRateDay = 0;
+const CHAT_RATE_MIN = 10;
+const CHAT_RATE_DAY = 50;
+let chatLastReset = {min: Date.now(), day: Date.now()};
+
+const CHAT_FAQ = [
+  {q: ['åben','åbningstid','hvornår'], a: 'Sekretariatet er åbent mandag–fredag kl. 09–15. Café To er normalt åben 09/10–18/20. Ring på 71 78 10 06 for aktuelle tider.'},
+  {q: ['greenfee','pris','koster'], a: 'Greenfee koster fra 320 kr. (hverdag, voksen) til 395 kr. (weekend). Pay & Play (9 huller) fra 195 kr. Book online via GolfBox.'},
+  {q: ['golfbox','book','booking'], a: 'Book starttid på GolfBox: https://www.golfbox.dk – har du brug for hjælp, ring til sekretariatet på 71 78 10 06.'},
+  {q: ['café','cafe','spise','mad'], a: 'Café To er åben for alle og serverer mad og drikkevarer med udsigt over banen. Ring 71 78 10 06 for aktuelle åbningstider.'},
+  {q: ['handicap','hcp'], a: 'Handicap registreres via World Handicap System (WHS). Kontakt sekretariatet for hjælp til registrering.'},
+  {q: ['golfamore'], a: 'Ebeltoft Golf Club er med i GolfAmore-netværket. Besøgende GolfAmore-spillere betaler 270 kr. (hverdag) / 325 kr. (weekend).'},
+  {q: ['tlf','telefon','kontakt','ring'], a: 'Sekretariatet og Café To kan begge nås på 71 78 10 06 (hverdage 09–15).'},
+  {q: ['adresse','vej','find','gps'], a: 'Ebeltoft Golf Club, Gl. Egholmvej 1, 8400 Ebeltoft.'},
+  {q: ['junior','unge','barn'], a: 'Junior-medlemskab (u. 18 år) koster 1.200 kr./år og inkluderer ubegrænset spil og adgang til juniorturneringer.'},
+  {q: ['vejr','bane','status'], a: 'Se aktuel banestatus og vejrudsigt øverst på forsiden. Banestatus opdateres af klubbens administration.'}
+];
+
+function chatFAQMatch(msg) {
+  const m = msg.toLowerCase();
+  for (const item of CHAT_FAQ) {
+    if (item.q.some(kw => m.includes(kw))) return item.a;
+  }
+  return null;
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  const fab = document.getElementById('chat-fab');
+  win.classList.toggle('open', chatOpen);
+  win.setAttribute('aria-hidden', !chatOpen);
+  fab.setAttribute('aria-expanded', chatOpen);
+
+  if (chatOpen && chatHistory.length === 0) {
+    addChatMsg('bot', t('chat_welcome') || 'Hej! Jeg er EGCs AI-assistent. Hvordan kan jeg hjælpe dig?');
+    document.getElementById('chat-input').focus();
+  }
+}
+
+function addChatMsg(role, text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  chatHistory.push({role, content: text});
+  if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.id = 'chat-typing';
+  div.innerHTML = '<div class="chat-typing"><span></span><span></span><span></span></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function hideTyping() {
+  const t = document.getElementById('chat-typing');
+  if (t) t.remove();
+}
+
+function checkChatRate() {
+  const now = Date.now();
+  if (now - chatLastReset.min > 60000) { chatRateMin = 0; chatLastReset.min = now; }
+  if (now - chatLastReset.day > 86400000) { chatRateDay = 0; chatLastReset.day = now; }
+  if (chatRateMin >= CHAT_RATE_MIN) return 'min';
+  if (chatRateDay >= CHAT_RATE_DAY) return 'day';
+  return null;
+}
+
+async function sendChatMsg() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim().slice(0, 300);
+  if (!msg) return;
+  input.value = '';
+  addChatMsg('user', msg);
+
+  // Rate limit check
+  const rateErr = checkChatRate();
+  if (rateErr === 'min') { addChatMsg('bot', t('chat_rate_min') || 'Vent venligst et øjeblik.'); return; }
+  if (rateErr === 'day') { addChatMsg('bot', t('chat_rate_day') || 'Daglig grænse nået.'); return; }
+
+  showTyping();
+  chatRateMin++; chatRateDay++;
+
+  // Try AI worker first
+  if (CFG.WORKER_URL && !CFG.WORKER_URL.startsWith('INDSÆT')) {
+    try {
+      const r = await fetch(CFG.WORKER_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: msg, history: chatHistory.slice(-6)})
+      });
+      if (r.ok) {
+        const data = await r.json();
+        hideTyping();
+        if (data.error === 'no_kv') {
+          addChatMsg('bot', t('chat_no_kv') || 'AI ikke tilgængelig. Se FAQ nedenfor.');
+        } else if (data.error === 'rate_min') {
+          addChatMsg('bot', t('chat_rate_min') || 'Vent venligst.');
+        } else if (data.error === 'rate_day') {
+          addChatMsg('bot', t('chat_rate_day') || 'Daglig grænse nået.');
+        } else {
+          addChatMsg('bot', data.response || 'Ingen svar modtaget.');
+        }
+        return;
+      }
+    } catch(e) {}
+  }
+
+  // FAQ fallback
+  hideTyping();
+  const faq = chatFAQMatch(msg);
+  if (faq) {
+    addChatMsg('bot', faq);
+  } else {
+    addChatMsg('bot', 'Jeg fandt ikke et præcist svar. Kontakt sekretariatet på 71 78 10 06 (hverdage 09-15) eller book online via GolfBox.dk');
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════════ */
+function initAdminPage() {
+  const token = getAdminToken();
+  if (token) {
+    showAdminPanel();
+    loadAdminData();
+  } else {
+    document.getElementById('admin-login-screen').style.display = 'block';
+    document.getElementById('admin-panel-screen').style.display = 'none';
+  }
+}
+
+function getAdminToken() {
+  try { return sessionStorage.getItem(CFG.ADMIN_TOKEN_KEY); } catch(e) { return null; }
+}
+
+async function adminLogin() {
+  const pwd = document.getElementById('admin-pwd').value;
+  if (!pwd) return;
+  document.getElementById('admin-login-error').style.display = 'none';
+  try {
+    const res = await apiPost('adminLogin', {password: pwd});
+    if (res.token) {
+      try { sessionStorage.setItem(CFG.ADMIN_TOKEN_KEY, res.token); } catch(e) {}
+      document.getElementById('admin-pwd').value = '';
+      showAdminPanel();
+      loadAdminData();
+    } else {
+      document.getElementById('admin-login-error').style.display = 'block';
+    }
+  } catch(e) {
+    document.getElementById('admin-login-error').style.display = 'block';
+  }
+}
+
+async function adminLogout() {
+  const token = getAdminToken();
+  try { await apiPost('adminLogout', {token}); } catch(e) {}
+  try { sessionStorage.removeItem(CFG.ADMIN_TOKEN_KEY); } catch(e) {}
+  document.getElementById('admin-panel-screen').style.display = 'none';
+  document.getElementById('admin-login-screen').style.display = 'block';
+}
+
+function showAdminPanel() {
+  document.getElementById('admin-login-screen').style.display = 'none';
+  document.getElementById('admin-panel-screen').style.display = 'block';
+}
+
+function showAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`admin-tab-${tab}`).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'events-admin') loadAdminEvents();
+  if (tab === 'registrations') loadAdminRegistrations();
+}
+
+async function loadAdminData() {
+  // Load current course status into form
+  try {
+    const data = await apiGet('getPublicStatus');
+    if (data.status) document.getElementById('admin-status-value').value = data.status;
+    if (data.note) document.getElementById('admin-status-note').value = data.note;
+  } catch(e) {}
+}
+
+async function adminSaveCourseStatus() {
+  const token = getAdminToken();
+  const status = document.getElementById('admin-status-value').value;
+  const note = document.getElementById('admin-status-note').value;
+  try {
+    await apiPost('updateCourseStatus', {token, status, note});
+    showToast('Banestatus gemt', 'success');
+    loadCourseStatus();
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+async function adminSaveInfobar() {
+  const token = getAdminToken();
+  const payload = {
+    token,
+    text: document.getElementById('admin-infobar-text').value,
+    startAt: document.getElementById('admin-infobar-start').value,
+    endsAt: document.getElementById('admin-infobar-end').value,
+    status: document.getElementById('admin-infobar-status').value
+  };
+  try {
+    await apiPost('saveInfobar', payload);
+    showToast('Infobar gemt', 'success');
+    loadInfobar();
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+function adminPreviewInfobar() {
+  const text = document.getElementById('admin-infobar-text').value;
+  if (!text) return;
+  document.getElementById('info-bar-track').textContent = text + '   ·   ' + text;
+  document.getElementById('info-bar').classList.add('visible');
+  document.body.classList.add('has-infobar');
+  showToast('Forhåndsvisning aktiv', 'info');
+}
+
+async function adminSavePopup() {
+  const token = getAdminToken();
+  const payload = {
+    token,
+    title: document.getElementById('admin-popup-title').value,
+    body: document.getElementById('admin-popup-body').value,
+    startAt: document.getElementById('admin-popup-start').value,
+    endsAt: document.getElementById('admin-popup-end').value,
+    status: document.getElementById('admin-popup-status').value
+  };
+  try {
+    await apiPost('savePopup', payload);
+    showToast('Pop-up gemt', 'success');
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+async function adminSaveEvent() {
+  const token = getAdminToken();
+  const id = document.getElementById('admin-event-id').value;
+  const payload = {
+    token,
+    id: id || undefined,
+    title: document.getElementById('admin-event-title').value,
+    description: document.getElementById('admin-event-desc').value,
+    date: document.getElementById('admin-event-date').value,
+    deadline: document.getElementById('admin-event-deadline').value,
+    maxParticipants: parseInt(document.getElementById('admin-event-max').value) || 0,
+    location: document.getElementById('admin-event-location').value,
+    publishFrom: document.getElementById('admin-event-publish-from').value,
+    expiresAt: document.getElementById('admin-event-expires').value,
+    status: document.getElementById('admin-event-status').value
+  };
+  try {
+    await apiPost('saveEvent', payload);
+    showToast('Arrangement gemt', 'success');
+    adminClearEventForm();
+    eventsCache = null;
+    loadAdminEvents();
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+function adminClearEventForm() {
+  ['admin-event-id','admin-event-title','admin-event-desc','admin-event-date','admin-event-deadline','admin-event-location','admin-event-publish-from','admin-event-expires'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('admin-event-max').value = '0';
+  document.getElementById('admin-event-status').value = 'published';
+}
+
+async function loadAdminEvents() {
+  const wrap = document.getElementById('admin-events-table-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = '<div class="spinner"></div>';
+  try {
+    const data = await apiGet('getPublicEvents');
+    const events = data.events || [];
+    if (!events.length) { wrap.innerHTML = '<p class="empty-state">Ingen arrangementer</p>'; return; }
+    wrap.innerHTML = `<table class="admin-table"><thead><tr><th>Titel</th><th>Dato</th><th>Status</th><th>Handlinger</th></tr></thead><tbody>
+      ${events.map(e => `<tr>
+        <td>${escHtml(e.title)}</td>
+        <td>${formatDateDK(e.date)}</td>
+        <td><span class="status-badge ${e.status}">${e.status}</span></td>
+        <td>
+          <button class="btn btn-sm" style="background:rgba(0,0,0,.07)" onclick="adminEditEvent(${JSON.stringify(JSON.stringify(e))})">Rediger</button>
+          <button class="btn btn-sm btn-danger" onclick="adminDeleteEvent('${e.id}')">Slet</button>
+        </td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  } catch(e) { wrap.innerHTML = '<p class="empty-state">Kunne ikke hente arrangementer</p>'; }
+}
+
+function adminEditEvent(json) {
+  const e = JSON.parse(json);
+  document.getElementById('admin-event-id').value = e.id || '';
+  document.getElementById('admin-event-title').value = e.title || '';
+  document.getElementById('admin-event-desc').value = e.description || '';
+  document.getElementById('admin-event-date').value = e.date ? e.date.slice(0,16) : '';
+  document.getElementById('admin-event-deadline').value = e.deadline ? e.deadline.slice(0,16) : '';
+  document.getElementById('admin-event-max').value = e.maxParticipants || 0;
+  document.getElementById('admin-event-location').value = e.location || '';
+  document.getElementById('admin-event-status').value = e.status || 'published';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  showAdminTab('events-admin');
+}
+
+async function adminDeleteEvent(id) {
+  if (!confirm('Slet dette arrangement?')) return;
+  const token = getAdminToken();
+  try {
+    await apiPost('deleteEvent', {token, id});
+    showToast('Arrangement slettet', 'success');
+    eventsCache = null;
+    loadAdminEvents();
+  } catch(e) { showToast('Sletning fejlede', 'error'); }
+}
+
+async function adminSaveVolunteer() {
+  const token = getAdminToken();
+  const payload = {
+    token,
+    title: document.getElementById('admin-vol-title').value,
+    description: document.getElementById('admin-vol-desc').value,
+    date: document.getElementById('admin-vol-date').value,
+    contact: document.getElementById('admin-vol-contact').value
+  };
+  try {
+    await apiPost('saveVolunteer', payload);
+    showToast('Frivilligopgave gemt', 'success');
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+async function adminSaveTournament() {
+  const token = getAdminToken();
+  const payload = {
+    token,
+    title: document.getElementById('admin-tourn-title').value,
+    description: document.getElementById('admin-tourn-desc').value,
+    startDate: document.getElementById('admin-tourn-start').value,
+    endDate: document.getElementById('admin-tourn-end').value,
+    link: document.getElementById('admin-tourn-link').value
+  };
+  try {
+    await apiPost('saveTournament', payload);
+    showToast('Turnering gemt', 'success');
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+async function loadAdminRegistrations() {
+  const wrap = document.getElementById('admin-registrations-table');
+  if (!wrap) return;
+  wrap.innerHTML = '<div class="spinner"></div>';
+  try {
+    const token = getAdminToken();
+    const data = await apiPost('exportRegistrations', {token});
+    const regs = data.registrations || [];
+    if (!regs.length) { wrap.innerHTML = '<p class="empty-state">Ingen tilmeldinger</p>'; return; }
+    wrap.innerHTML = `<table class="admin-table"><thead><tr><th>Navn</th><th>E-mail</th><th>Arrangement</th><th>Dato</th></tr></thead><tbody>
+      ${regs.map(r => `<tr><td>${escHtml(r.name)}</td><td>${escHtml(r.email)}</td><td>${escHtml(r.eventTitle||'–')}</td><td>${formatDateTimeDK(r.registeredAt)}</td></tr>`).join('')}
+    </tbody></table>`;
+  } catch(e) { wrap.innerHTML = '<p class="empty-state">Kunne ikke hente tilmeldinger</p>'; }
+}
+
+async function adminExportRegistrations() {
+  const token = getAdminToken();
+  try {
+    const data = await apiPost('exportRegistrations', {token});
+    const regs = data.registrations || [];
+    const csv = ['Navn,Email,Arrangement,Dato',
+      ...regs.map(r => `"${r.name}","${r.email}","${r.eventTitle||''}","${r.registeredAt||''}"`)
+    ].join('\n');
+    const blob = new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `EGC-tilmeldinger-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  } catch(e) { showToast('Eksport fejlede', 'error'); }
+}
+
+/* ═══════════════════════════════════════════════
+   MODALS & TOAST
+═══════════════════════════════════════════════ */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) closeModal(this.id);
+  });
+});
+
+let toastTimer;
+function showToast(msg, type = 'info') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.className = '', 3500);
+}
+
+/* ═══════════════════════════════════════════════
+   GDPR
+═══════════════════════════════════════════════ */
+function checkGDPR() {
+  try {
+    const consent = localStorage.getItem(CFG.GDPR_KEY);
+    if (!consent) document.getElementById('gdpr-banner').classList.add('visible');
+  } catch(e) {
+    document.getElementById('gdpr-banner').classList.add('visible');
+  }
+}
+
+function acceptGDPR(all) {
+  try { localStorage.setItem(CFG.GDPR_KEY, all ? 'all' : 'necessary'); } catch(e) {}
+  document.getElementById('gdpr-banner').classList.remove('visible');
+}
+
+function showPrivacyPolicy() {
+  alert('Privatlivspolitik\n\nEbeltoft Golf Club behandler persondata i overensstemmelse med GDPR. Data slettes automatisk efter 365 dage. Kontakt sekretariatet ved spørgsmål: 71 78 10 06.');
+}
+
+function showCookieSettings() {
+  if (confirm('Vil du nulstille dine cookie-indstillinger?')) {
+    try { localStorage.removeItem(CFG.GDPR_KEY); } catch(e) {}
+    document.getElementById('gdpr-banner').classList.add('visible');
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   PWA
+═══════════════════════════════════════════════ */
+let pwaInstallEvent = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  pwaInstallEvent = e;
+  const dismissed = (() => { try { return localStorage.getItem(CFG.INSTALL_KEY); } catch(e) { return null; } })();
+  if (!dismissed) {
+    setTimeout(() => document.getElementById('pwa-install-banner').classList.add('visible'), 5000);
+  }
+});
+
+function doPWAInstall() {
+  if (!pwaInstallEvent) return;
+  pwaInstallEvent.prompt();
+  pwaInstallEvent.userChoice.then(r => {
+    if (r.outcome === 'accepted') {
+      document.getElementById('pwa-install-banner').classList.remove('visible');
+      try { localStorage.setItem(CFG.INSTALL_KEY, '1'); } catch(e) {}
+    }
+  });
+  pwaInstallEvent = null;
+}
+
+function dismissInstall() {
+  document.getElementById('pwa-install-banner').classList.remove('visible');
+  try { localStorage.setItem(CFG.INSTALL_KEY, '1'); } catch(e) {}
+}
+
+function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data && e.data.type === 'SW_UPDATED') {
+        document.getElementById('pwa-update-banner').classList.add('visible');
+      }
+    });
+  }).catch(() => {});
+}
+
+/* ═══════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════ */
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ═══════════════════════════════════════════════
+   AUTO-REFRESH (date management)
+═══════════════════════════════════════════════ */
+function scheduleAutoRefresh() {
+  // Refresh at midnight Copenhagen time
+  const now = nowCPH();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  const msToMidnight = midnight.getTime() - Date.now();
+  setTimeout(() => {
+    eventsCache = null;
+    loadEvents('fp');
+    loadCourseStatus();
+    loadInfobar();
+    scheduleAutoRefresh();
+  }, msToMidnight);
+  // Also refresh every 5 minutes while page is open
+  setInterval(() => {
+    loadCourseStatus();
+    loadInfobar();
+  }, 5 * 60 * 1000);
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Copyright year
+  const yearEl = document.getElementById('copyright-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Language
+  const urlLang = new URL(location.href).searchParams.get('lang');
+  const storedLang = (() => { try { return localStorage.getItem(CFG.LANG_KEY); } catch(e) { return null; } })();
+  const lang = urlLang || storedLang || 'da';
+  loadLang(lang);
+
+  // SPA routing
+  const initPage = new URL(location.href).searchParams.get('p') || 'forside';
+  if (initPage !== 'forside') goTo(initPage);
+
+  // Load shared data
+  loadWeather();
+  loadCourseStatus();
+  loadInfobar();
+  loadPopup();
+  loadEvents('fp');
+
+  // GDPR
+  checkGDPR();
+
+  // PWA + SW
+  registerSW();
+
+  // Scroll animations
+  initScrollReveal();
+
+  // Auto-refresh scheduling
+  scheduleAutoRefresh();
+});
+</script>
+</body>
+</html>

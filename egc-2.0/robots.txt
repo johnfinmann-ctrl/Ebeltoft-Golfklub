@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Blokér admin-sider og tekniske filer
+Disallow: /?p=admin
+Disallow: /sw.js
+
+# Sitemap
+Sitemap: https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/sitemap.xml

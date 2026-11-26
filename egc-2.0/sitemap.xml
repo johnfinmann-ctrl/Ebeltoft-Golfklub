@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Forside / Home -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Greenfee -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=greenfee</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=greenfee&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=greenfee&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=greenfee&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Café To -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=cafe2</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=cafe2&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=cafe2&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=cafe2&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Bliv Medlem -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=bliv-medlem</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Prøv Golf -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=prov-golf</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=prov-golf&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=prov-golf&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=prov-golf&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Pay & Play -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=pay-and-play</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=pay-and-play&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=pay-and-play&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=pay-and-play&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- GolfAmore -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=golfamore</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=golfamore&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=golfamore&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=golfamore&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Gæst/Guest -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=gaest</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=gaest&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=gaest&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=gaest&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Kontakt -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=kontakt</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=kontakt&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=kontakt&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=kontakt&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Turneringer -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=turneringer</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Klubliv -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=klubliv</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Arrangementer -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=arrangementer</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=arrangementer&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=arrangementer&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=arrangementer&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Virksomheder -->
+  <url>
+    <loc>https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=virksomheder</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=virksomheder&amp;lang=da"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=virksomheder&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?p=virksomheder&amp;lang=de"/>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

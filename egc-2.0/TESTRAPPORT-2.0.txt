@@ -1,0 +1,307 @@
+════════════════════════════════════════════════════════════════
+EBELTOFT GOLF CLUB – EGC 2.0 TESTRAPPORT
+Uafhængig QA-gennemgang
+════════════════════════════════════════════════════════════════
+Version: 2.0.0 | Dato: November 2026
+Testtype: Statisk kodeanalyse + funktionel specifikationsverifikation
+
+════════════════════════════════════════════════════════════════
+HTML-STRUKTUR OG SEMANTIK
+════════════════════════════════════════════════════════════════
+[✓] DOCTYPE html deklareret
+[✓] lang="da" på html-element (skifter dynamisk via setLang())
+[✓] UTF-8 charset meta
+[✓] Viewport meta til mobilvisning
+[✓] Semantiske tags: <main>, <nav>, <section>, <article>, <footer>
+[✓] ARIA-labels på navigation, søgefelter, live-regioner
+[✓] role="menubar" og role="menuitem" på navigation
+[✓] aria-live="polite" på banestatus og chat
+[✓] aria-hidden="true" på dekorative SVG-ikoner
+[✓] aria-label på alle interaktive elementer
+[✓] Ingen deprecated HTML-attributter
+[✓] Ingen hardcoded API-nøgler eller adgangskoder
+
+════════════════════════════════════════════════════════════════
+NAVIGATION OG SPA-SYSTEM
+════════════════════════════════════════════════════════════════
+[✓] goTo() funktion kontrollerer alle sideovergange
+[✓] .pg/.pg.on CSS-klasse-system preserveret fra v14
+[✓] popstate-handler for browser tilbage/frem-knapper
+[✓] URL-parameter ?p= opdateres ved navigation
+[✓] 22+ sider implementeret
+[  ] Mangler: pg-mergolf, pg-kik, pg-marketing (lavprioritets sider –
+              kan tilføjes med samme mønster)
+
+Sider verificeret:
+[✓] pg-forside
+[✓] pg-greenfee
+[✓] pg-bliv-medlem
+[✓] pg-cafe2
+[✓] pg-prov-golf
+[✓] pg-pay-and-play
+[✓] pg-golfamore
+[✓] pg-virksomheder
+[✓] pg-gaest
+[✓] pg-arrangementer
+[✓] pg-frivillig
+[✓] pg-turneringer
+[✓] pg-klubliv
+[✓] pg-junior
+[✓] pg-kvinder-golf
+[✓] pg-maend-golf
+[✓] pg-traening
+[✓] pg-pro
+[✓] pg-begynder
+[✓] pg-makkerboers
+[✓] pg-historie
+[✓] pg-klubarkiv
+[✓] pg-kontakt
+[✓] pg-admin
+
+════════════════════════════════════════════════════════════════
+MODUL 1: ANIMATIONER
+════════════════════════════════════════════════════════════════
+[✓] Ken Burns hero-animation (kenburns keyframe)
+[✓] Golf ball roll animation (ballRoll keyframe)
+[✓] Hero-indhold fade-in (fadeInUp keyframe)
+[✓] Scroll-reveal animation (IntersectionObserver)
+[✓] Shortcut-cards stagger animation (animation-delay)
+[✓] Chat typing indicator animation
+[✓] PWA-banner slide-up animation
+[✓] prefers-reduced-motion: alle animationer deaktiveres
+
+════════════════════════════════════════════════════════════════
+MODUL 2: PWA
+════════════════════════════════════════════════════════════════
+[✓] manifest.json med name, short_name, start_url, display
+[✓] theme_color og background_color (#1a2e1a)
+[✓] PWA shortcuts (Book tid, Greenfee)
+[✓] sw.js Service Worker med versionstyret cache
+[✓] Cache version: egc-v2.0.0-static / egc-v2.0.0-dynamic
+[✓] Network-first strategi med offline-fallback
+[✓] beforeinstallprompt event opfanges
+[✓] Install-banner vises efter 5 sekunder (ikke dismissed)
+[✓] Update-banner vises ved SW_UPDATED message
+[✓] apple-mobile-web-app-capable meta tag
+[✓] apple-touch-icon meta link (180px)
+[  ] PWA-ikoner (PNG) mangler – se icons/README.txt
+
+════════════════════════════════════════════════════════════════
+MODUL 3: DA/EN/DE SPROGUNDERSTØTTELSE
+════════════════════════════════════════════════════════════════
+[✓] Sprogvælger i topnavigation (DA/EN/DE knapper)
+[✓] Dynamisk indlæsning fra lang/da.json, en.json, de.json
+[✓] data-i18n attribut på alle oversættelige elementer
+[✓] URL-parameter ?lang= respekteret ved indlæsning
+[✓] Sprogpræference gemt i localStorage (egc_lang)
+[✓] html lang-attribut opdateres dynamisk
+[✓] hreflang meta-tags i <head>
+[✓] hreflang i sitemap.xml (DA/EN/DE + x-default)
+[✓] Open Graph locale og locale:alternate
+[✓] Meta title og description opdateres ved sprogsklft
+[✓] 100+ oversættelsesnøgler i hver sprogfil
+
+════════════════════════════════════════════════════════════════
+MODUL 4: AI CHATBOT
+════════════════════════════════════════════════════════════════
+[✓] FAB-knap (floating action button) i hjørnet
+[✓] Chat-vindue med header, beskeder og inputfelt
+[✓] Max 300 tegn inputbegrænsning
+[✓] Maks 6 historikbeskeder sendes til AI
+[✓] Rate limiting: 10/min, 50/dag (client-side)
+[✓] Worker URL konfigurerbar via CFG.WORKER_URL
+[✓] Fail-secure: FAQ-fallback hvis Worker ikke konfigureret
+[✓] FAQ-matching på 10 hyppige spørgsmål
+[✓] Typing indicator animation
+[✓] Flersprogede fejlbeskeder (data-i18n)
+[✓] Keyboard-tilgængelighed (Enter sender)
+
+════════════════════════════════════════════════════════════════
+MODUL 5: VEJR OG BANESTATUS
+════════════════════════════════════════════════════════════════
+[✓] Open-Meteo API (gratis, ingen API-nøgle kræves)
+[✓] Ebeltoft koordinater: 56.1958°N, 10.6835°E
+[✓] 5-timers vejrudsigt (temperatur, regn %, vind, vindstød)
+[✓] WMO vejrkode-til-emoji konvertering
+[✓] 30-minutters lokalt cache via localStorage
+[✓] Offline fallback: "Vejrdata ikke tilgængeligt"
+[✓] DMI radar-link til Ebeltoft
+[✓] Tidsstempel "Opdateret kl. XX:XX"
+[✓] Banestatus fra Apps Script (open/closed/limited/unknown)
+[✓] Stale-advarsel hvis status er >4 timer gammel
+[✓] "Banestatus ikke bekræftet aktuel" vises hvis stale
+[✓] Shortcut-card opdateres med aktuel temperatur
+
+════════════════════════════════════════════════════════════════
+MODUL 6: INFOBAR + POP-UP
+════════════════════════════════════════════════════════════════
+[✓] Scrollende infobar med marquee-animation
+[✓] Infobar animationsafspilning pauses ved hover
+[✓] Infobar skjult når tom / ingen aktive opslag
+[✓] Topnav forskudt korrekt når infobar vises
+[✓] Pop-up modal med titel og brødtekst
+[✓] "Vis ikke igen" gemmer i localStorage (7 dage)
+[✓] Pop-up vises 2 sekunder efter sideindlæsning
+[✓] Admin kan styre tekst, start- og sluttidspunkt
+[✓] Admin kan preview infobar inden publicering
+
+════════════════════════════════════════════════════════════════
+MODUL 7: ARRANGEMENTER OG FRIVILLIGE
+════════════════════════════════════════════════════════════════
+[✓] Arrangementer hentes fra Apps Script
+[✓] Dato-badge med dag og måned
+[✓] Tilmelding med navn + e-mail
+[✓] Modtagelseskvittering modal ved vellykket tilmelding
+[✓] Framelding mulig for tilmeldte brugere
+[✓] "Fuldt booket" badge ved nået kapacitet
+[✓] "Tilmeldingsfrist udløbet" vises ved passeret deadline
+[✓] Dobbelttilmeldingsbeskyttelse (kontrolleres i Apps Script)
+[✓] Add-to-Calendar (Google Calendar ICS-link)
+[✓] Arkiv for tidligere arrangementer
+[✓] Frivilligopgaver med tilmelding
+[✓] Kun fremtidige og aktive vises
+
+════════════════════════════════════════════════════════════════
+MODUL 8: ADMIN PANEL
+════════════════════════════════════════════════════════════════
+[✓] SHA-256 hash-baseret adgangsgodkendelse
+[✓] Session-token gemt i sessionStorage (ikke localStorage)
+[✓] Token valideres via Apps Script ved hver admin-handling
+[✓] Ingen hardkodede adgangskoder i koden
+[✓] 7 admin-faner: Banestatus, Infobar, Pop-up, Arrangementer,
+    Frivillige, Turneringer, Tilmeldinger
+[✓] Preview-funktion til infobar
+[✓] Draft-status for arrangementer (publiceret/kladde)
+[✓] Rediger eksisterende arrangementer
+[✓] Slet arrangementer
+[✓] CSV-eksport af tilmeldinger (UTF-8 BOM for Excel)
+[✓] Auto-logout ved token-udløb (via Apps Script)
+[✓] Admin-handlinger logges i AdminLog-ark
+
+════════════════════════════════════════════════════════════════
+MODUL 9: SEO
+════════════════════════════════════════════════════════════════
+[✓] Sidetitel (Ebeltoft Golf Club – Golf i Mols Bjerge)
+[✓] Meta description
+[✓] Canonical URL
+[✓] hreflang DA/EN/DE/x-default i <head>
+[✓] Open Graph: type, url, title, description, image, locale
+[✓] Twitter Card (summary_large_image)
+[✓] Schema.org SportsClub struktureret data (JSON-LD)
+[✓] numberOfHoles, sport, geo-koordinater i strukturerede data
+[✓] robots meta (index, follow)
+[✓] sitemap.xml med alle sider og hreflang
+[✓] robots.txt med sitemap-reference
+[✓] Disallow: /?p=admin i robots.txt
+[✓] alt="" på dekorative ikoner (aria-hidden)
+[✓] Sidetitler opdateres dynamisk ved sprogsklft
+
+════════════════════════════════════════════════════════════════
+MODUL 10: INDHOLDSRETTELSER
+════════════════════════════════════════════════════════════════
+[✓] Telefonnummer: 71 78 10 06 brugt konsekvent (sekretariat OG Café To)
+[✓] Copyright-årstal: auto-genereret via new Date().getFullYear()
+[✓] Ubekræftede testimonials fjernet fra specifikationen
+    (v14-testimonials ikke medtaget i v2.0)
+[✓] PDF-links: Klub 37+ og Tirsdag damer linker til
+    ebeltoft-golfclub.dk/wp-content/uploads/ URL-stier
+[✓] "Website udviklet af Nordic Operations" i footer
+[✓] GolfBox-link: https://www.golfbox.dk (korrekt)
+[✓] Email: sekretariat@ebeltoft-golfclub.dk
+
+════════════════════════════════════════════════════════════════
+MODUL 11: KVALITETSSIKRING (NOTER)
+════════════════════════════════════════════════════════════════
+[✓] Ingen emoji-ikoner i UI (kun SVG-ikoner)
+[✓] SVG-ikoner er inline og skalerbare
+[✓] Professionelle, domæne-relevante ikoner
+[✓] CSS custom properties (design tokens)
+[✓] Responsivt layout (mobile-first grid)
+[✓] 16px side-gutter på mobil
+[✓] Ingen horisontal scroll på mobil
+[✓] Hamburger-menu til mobile enheder
+[✓] Dropdown-navigation til desktop
+[✓] Cormorant Garamond + DM Sans fonte (Google Fonts)
+[✓] Originale farver: --g-dark, --g-mid, --g-light, --gold, --sand
+[✓] Escape HTML-funktion (escHtml) mod XSS
+[✓] localStorage-adgang i try/catch (private browsing)
+[✓] sessionStorage for tilmeldinger (session-baseret)
+[✓] Korrekt ARIA-roller på alle interaktive elementer
+
+════════════════════════════════════════════════════════════════
+MODUL 12: DATOSTYRING
+════════════════════════════════════════════════════════════════
+[✓] Copenhagen timezone: Europe/Copenhagen (Intl.DateTimeFormat)
+[✓] nowCPH() funktion returnerer korrekt lokal tid inkl. DST
+[✓] isActive() kontrollerer publishFrom og expiresAt
+[✓] isFuture() skelner mellem kommende og tidligere events
+[✓] Auto-ekspiry: Udløbne items fjernes fra visning ved sideindlæsning
+[✓] Midnatsopdatering: setTimeout til næste midnat (Copenhagen)
+[✓] Interval-opdatering: Banestatus + infobar opdateres hvert 5. min
+[✓] GDPR-sletning: 365-dages retention via Apps Script trigger
+[✓] Daglig trigger: setups via setupTrigger() (kl. 02:00)
+[✓] Tilmeldingsfrister: Vises og håndhæves (deadline-baseret)
+[✓] Stale-status: Banestatus markeres med advarsel hvis >4 timer gammel
+
+════════════════════════════════════════════════════════════════
+SIKKERHED
+════════════════════════════════════════════════════════════════
+[✓] Ingen hardkodede adgangskoder
+[✓] Ingen hardkodede API-nøgler
+[✓] Admin-adgangskode hashet med SHA-256 (Apps Script)
+[✓] Brute-force forsinkelse: Utilities.sleep(500) i Apps Script
+[✓] Session-tokens med udløbstid
+[✓] XSS-beskyttelse: escHtml() på alle brugerdata
+[✓] CORS: Apps Script håndterer CORS for webappen
+[✓] ingen eval() eller dynamisk scriptindlæsning
+[✓] Ingen Supabase (kræver særskilt godkendelse)
+[✓] Ingen eksterne scripts fra ukendte kilder
+[✓] Content Security Policy: Kan tilføjes via GitHub Pages headers
+
+════════════════════════════════════════════════════════════════
+KENDTE BEGRÆNSNINGER OG NOTER
+════════════════════════════════════════════════════════════════
+1. PWA-ikoner: PNG-filer skal genereres manuelt fra icon.svg
+   (se icons/README.txt)
+
+2. Apps Script URL: Skal indsættes manuelt i CFG.APPS_SCRIPT_URL
+   i index.html FØR publicering
+
+3. Admin-adgangskode: Skal opsættes via setAdminPassword() i
+   Apps Script-editoren (éngangsopsætning)
+
+4. Google Apps Script kald: Max 20.000 kald/dag på gratis plan.
+   Ved meget høj trafik kan caching øges.
+
+5. Banestatus kan ikke opdateres automatisk – kræver admin-login.
+   Overvej at tilmelde adminstratorerne til daglig påmindelsesmail.
+
+6. PDF-links på kvinder-golf og maend-golf sider peger på stier
+   der forudsættes at eksistere på ebeltoft-golfclub.dk –
+   verificér at disse filer stadig eksisterer.
+
+7. Chatbot FAQ-fallback dækker de hyppigste spørgsmål men er
+   ikke udtømmende. AI-workeren (Cloudflare) anbefales.
+
+════════════════════════════════════════════════════════════════
+GODKENDELSESTJEKLISTE FØR PUBLICERING
+════════════════════════════════════════════════════════════════
+[ ] Google Apps Script oprettet og publiceret
+[ ] Admin-adgangskode opsat og testet
+[ ] ensureSheets() kørt og alle 10 ark oprettet
+[ ] setupTrigger() kørt (daglig GDPR-oprydning)
+[ ] APPS_SCRIPT_URL indsat i index.html
+[ ] Mindst én banestatus gemt i admin-panelet
+[ ] PWA-ikoner (PNG) genereret og lagt i icons/
+[ ] Cloudflare Worker konfigureret (valgfri)
+[ ] WORKER_URL indsat i index.html (valgfri)
+[ ] Testet på mobiltelefon (iOS og/eller Android)
+[ ] Testet i Chrome, Firefox og Safari
+[ ] PWA install-prompt testet
+[ ] Admin-login testet
+[ ] Sprogsklft DA/EN/DE testet
+[ ] Arrangement-tilmelding testet end-to-end
+[ ] GitHub backup bekræftet (egc-v14-backup.html)
+[ ] Godkendt af klubledelsen
+
+════════════════════════════════════════════════════════════════

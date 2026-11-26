@@ -1,0 +1,229 @@
+════════════════════════════════════════════════════════════════
+EBELTOFT GOLF CLUB – EGC 2.0 INSTALLATIONSVEJLEDNING
+════════════════════════════════════════════════════════════════
+Version: 2.0.0 | Dato: November 2026
+Udviklet af: Nordic Operations
+
+INDHOLD AF PAKKEN
+═════════════════
+egc-2.0/
+├── index.html              ← Hjemmesiden (alle 12 moduler)
+├── manifest.json           ← PWA-manifest
+├── sw.js                   ← Service Worker (offline + cache)
+├── sitemap.xml             ← SEO sitemap
+├── robots.txt              ← Søgemaskinenavigation
+├── egc-apps-script.gs      ← Google Apps Script backend-kode
+├── lang/
+│   ├── da.json             ← Dansk oversættelse
+│   ├── en.json             ← Engelsk oversættelse
+│   └── de.json             ← Tysk oversættelse
+├── icons/
+│   ├── icon.svg            ← Kildefil til PWA-ikoner
+│   ├── README.txt          ← Vejledning til ikongenering
+│   └── (mangler: icon-192.png, icon-512.png, icon-180.png)
+├── INSTALLATIONSVEJLEDNING-2.0.txt  ← Denne fil
+├── TESTRAPPORT-2.0.txt    ← QA-rapport
+└── CHANGELOG.md           ← Versionshistorik
+
+════════════════════════════════════════════════════════════════
+TRIN 1: GOOGLE APPS SCRIPT BACKEND (PÅKRÆVET)
+════════════════════════════════════════════════════════════════
+
+Dette er det vigtigste trin. Uden det virker banestatus, infobar,
+pop-up, arrangementer og admin-panelet ikke.
+
+1a. Opret Google Sheet
+   - Gå til: https://docs.google.com/spreadsheets/
+   - Klik "+ Nyt regneark"
+   - Navngiv det: "EGC 2.0 Data"
+
+1b. Åbn Apps Script
+   - I regnearket: Udvidelser → Apps Script
+   - Slet alt eksisterende kode (function myFunction() {...})
+
+1c. Indsæt kode
+   - Åbn filen "egc-apps-script.gs" i en teksteditor
+   - Kopiér ALT indholdet
+   - Indsæt det i Apps Script-editoren
+   - Klik Gem (disketteikonet) eller Ctrl+S
+
+1d. Opsæt admin-adgangskode
+   - I Apps Script: Klik ▶ Kør-knappen
+   - Vælg funktionen "setAdminPassword" i dropdown
+   - FØRSTE GANG: Rediger koden kortvarigt:
+     function setAdminPassword() {
+       PropertiesService.getScriptProperties()
+         .setProperty('ADMIN_PASSWORD_HASH', hash('DIT_ØNSKEDE_KODEORD'));
+     }
+   - Kør setAdminPassword()
+   - VIGTIGT: Fjern kodeordet fra koden bagefter!
+
+   Alternativt: Brug Apps Script Properties direkte:
+   - Projektindstillinger → Scriptegenskaber
+   - Tilføj: ADMIN_PASSWORD_HASH = [SHA256 hash af dit kodeord]
+   - Brug https://emn178.github.io/online-tools/sha256.html til at generere hash
+
+1e. Publicer som webapp
+   - Klik "Publicer" → "Deploy as web app"
+   ELLER (nyere interface):
+   - Klik "Deploy" → "New deployment"
+   - Type: Web app
+   - Execute as: Me (din Google-konto)
+   - Who has access: Anyone
+   - Klik "Deploy"
+   - KOPIÉR den genererede URL (bruges i næste trin)
+
+   ⚠️ Vigtigt: Vælg "Anyone" (ikke "Anyone with Google account")
+   så klubbens gæster kan hente data uden login.
+
+1f. Kør initial setup
+   - Tilbage i Apps Script
+   - Vælg funktionen "ensureSheets" og kør den
+   - Dette opretter alle 10 ark automatisk med korrekte kolonner
+
+1g. Opsæt daglig oprydning (GDPR)
+   - Kør funktionen "setupTrigger"
+   - Dette opretter en daglig trigger kl. 02:00 der sletter
+     tilmeldinger ældre end 365 dage (GDPR-compliance)
+
+════════════════════════════════════════════════════════════════
+TRIN 2: OPDATER index.html MED DIN APPS SCRIPT URL
+════════════════════════════════════════════════════════════════
+
+Åbn index.html i en teksteditor (f.eks. VS Code, Notepad++).
+
+Find denne linje (ca. linje 50 i <script>-sektionen):
+  APPS_SCRIPT_URL: 'INDSÆT_DIN_GOOGLE_APPS_SCRIPT_URL_HER',
+
+Erstat med din URL fra trin 1e:
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/XXXX/exec',
+
+════════════════════════════════════════════════════════════════
+TRIN 3: CLOUDFLARE WORKERS AI (VALGFRI – for chatbotten)
+════════════════════════════════════════════════════════════════
+
+Chatbotten har en FAQ-fallback der virker uden AI.
+For fuld AI-funktion (anbefales):
+
+3a. Opret Cloudflare-konto på https://cloudflare.com (gratis)
+
+3b. Gå til Workers & Pages → Create Worker
+
+3c. Kopier indholdet af egc-chatbot-worker-final.js (fra EGC v1.3)
+    og indsæt det i Worker-editoren
+
+3d. Opret KV Namespace:
+    - Workers & Pages → KV → Create namespace
+    - Navngiv: "EGC_RATE_LIMITS"
+    - Bind til workeren som "EGC_KV"
+
+3e. Deploy workeren og kopiér URL'en
+
+3f. I index.html, find:
+    WORKER_URL: 'INDSÆT_DIN_CLOUDFLARE_WORKER_URL_HER',
+    Erstat med din Worker URL.
+
+════════════════════════════════════════════════════════════════
+TRIN 4: GENERER PWA-IKONER
+════════════════════════════════════════════════════════════════
+
+4a. Åbn icons/icon.svg i en browser for at se logoet
+4b. Gå til https://realfavicongenerator.net
+4c. Upload icon.svg
+4d. Download det genererede ZIP og placer filerne:
+    - icon-192.png → icons/icon-192.png
+    - icon-512.png → icons/icon-512.png
+    - apple-touch-icon.png → icons/icon-180.png
+
+════════════════════════════════════════════════════════════════
+TRIN 5: PUBLICER PÅ GITHUB PAGES
+════════════════════════════════════════════════════════════════
+
+⚠️ VIGTIGT: Publicér IKKE uden at have fået godkendelse.
+
+Når alt er klar og godkendt:
+
+5a. Åbn https://github.com/johnfinmann-ctrl/Ebeltoft-Golfklub
+
+5b. Opret en ny branch (f.eks. "egc-v2.0"):
+    git checkout -b egc-v2.0
+
+5c. Erstat/tilføj filerne fra egc-2.0/ til repository-roden
+
+5d. Commit og push:
+    git add .
+    git commit -m "EGC 2.0 – Digital Golf Experience"
+    git push origin egc-v2.0
+
+5e. Opret Pull Request og bed om gennemgang
+
+5f. Når godkendt: Merge til main/gh-pages
+
+════════════════════════════════════════════════════════════════
+TRIN 6: EFTER PUBLICERING – FØRSTE INDHOLD
+════════════════════════════════════════════════════════════════
+
+6a. Gå til hjemmesidens admin-panel: [URL]/?p=admin
+6b. Log ind med dit adgangskode fra trin 1d
+6c. Opdater banestatus med aktuel status
+6d. Tilføj eventuelle kommende arrangementer
+6e. Tilføj turneringskalender
+6f. Opsæt infobar med aktuelle meddelelser (valgfri)
+
+════════════════════════════════════════════════════════════════
+ADMIN-PANEL VEJLEDNING
+════════════════════════════════════════════════════════════════
+
+Adgang: [din-URL]/?p=admin
+
+Faner:
+  Banestatus   → Opdater om banen er åben/lukket + besked
+  Infobar      → Scrollende beskedbånd øverst på siden
+  Pop-up       → Velkomstpop-up for besøgende
+  Arrangementer → Opret/rediger klubarrangementer
+  Frivillige   → Opret frivilligopgaver
+  Turneringer  → Administrer turneringskalender
+  Tilmeldinger → Se og eksporter tilmeldinger til CSV
+
+Dato-styring:
+  Alle elementer har: Publiceres fra · Fjernes automatisk
+  Brug dette til at planlægge kommunikation i forvejen.
+  Elementer fjernes automatisk fra visningen når de udløber.
+  Arkiv-funktion: Udløbne arrangementer gemmes og kan ses af admin.
+
+════════════════════════════════════════════════════════════════
+VEDLIGEHOLDELSE
+════════════════════════════════════════════════════════════════
+
+Daglig (automatisk via Apps Script trigger):
+  - Rydning af udløbne GDPR-data (tilmeldinger >365 dage)
+
+Ugentlig (admin-opgave):
+  - Opdater banestatus ved behov
+  - Tilføj kommende arrangementer
+
+Månedlig:
+  - Gennemgå og opdater indhold på de faste sider
+
+GDPR:
+  - Tilmeldinger slettes automatisk efter 365 dage
+  - Log over admin-handlinger gemmes i GoogleSheets-arket "AdminLog"
+  - Brugere accepterer cookies ved første besøg
+
+════════════════════════════════════════════════════════════════
+TEKNISK SUPPORT
+════════════════════════════════════════════════════════════════
+
+Nordic Operations
+Hjemmeside: https://nordic-operations.dk
+
+EGC 2.0 er udviklet som open-source og kan vedligeholdes
+af klubbens egne it-interesserede medlemmer.
+
+Kodebasen bruger:
+  - Vanilla HTML/CSS/JavaScript (ingen frameworks)
+  - Google Apps Script (gratis, op til 20.000 kald/dag)
+  - Open-Meteo API (gratis vejrdata)
+  - Cloudflare Workers AI (valgfri, gratis tier)
+  - GitHub Pages (gratis hosting)
+════════════════════════════════════════════════════════════════
