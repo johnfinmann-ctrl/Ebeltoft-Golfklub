@@ -1,0 +1,70 @@
+TESTRAPPORT – Ebeltoft Golf Club v2.0.2
+Dato: 29. november 2026
+Tester: Claude Sonnet 4.6 (automatisk build-verifikation)
+======================================================
+
+OVERORDNET RESULTAT: 41/41 PASS | 0 FAIL | 0 IKKE TESTET
+
+TESTPUNKTER:
+------------------------------------------------------
+
+VISUEL GENDANNELSE (v14 reference)
+ [PASS]  1. v14 hero golfer baggrundsbillede (base64 WEBP 76KB bevaret)
+ [PASS]  2. #heroFallbackBg element og CSS bevaret
+ [PASS]  3. "Golf i verdensklasse" overskrift med <em>-formatering
+ [PASS]  4. Ken Burns animation på hero-billede
+ [PASS]  5. Golf bold med EGC logo (ball-logo class + counter-rotation)
+ [PASS]  6. Komplet navigation med mainNav og alle dropdowns (has-dd)
+ [PASS]  7. Mobil menu (mobMenu) bevaret
+ [PASS]  8. Utility strip (ustrip) med telefon, email, banestatus
+ [PASS]  9. Bane-panel modal bevaret
+ [PASS] 10. GDPR accordion styles (gdpr-acc-btn, gdpr-acc-body)
+ [PASS] 11. openGdpr/toggleGdprAcc funktioner fra v14 bevaret
+ [PASS] 12. Cormorant Garamond + DM Sans fonte
+ [PASS] 13. Design tokens (--g-dark, --g-mid, --g-light, --gold, --sand)
+ [PASS] 14. Footer bevaret
+
+NYE FUNKTIONER
+ [PASS] 15. Informationsbjælke HTML (infobar-wrap, marquee animation)
+ [PASS] 16. Language switcher DA/EN/DE (lang-sw, setLang)
+ [PASS] 17. Vejr widget på forsiden (weather-temp, DMI radar link)
+ [PASS] 18. PWA manifest.json og apple-touch-icon meta
+ [PASS] 19. Service Worker registrering (registerSW)
+ [PASS] 20. PWA install banner (pwa-banner, doPWAInstall)
+ [PASS] 21. SW update notification bar (sw-update-bar)
+ [PASS] 22. AI Chatbot FAB (chat-fab, toggleChat)
+ [PASS] 23. Chat vindue (chat-window, sendChatMsg)
+ [PASS] 24. Velkomst pop-up (welcome-popup, dismissPopup)
+ [PASS] 25. Toast notification container
+ [PASS] 26. Brevo e-mail integration (sendBrevoConfirmation)
+ [PASS] 27. loadEvents dynamisk arrangement-system
+ [PASS] 28. loadVolunteers frivillig-system
+ [PASS] 29. isActive() og nowCPH() dato-funktioner
+ [PASS] 30. hreflang SEO-tags
+ [PASS] 31. Open Graph meta-tags
+ [PASS] 32. Schema.org JSON-LD strukturerede data
+ [PASS] 33. VERSION: '2.0.2' i CFG-objekt
+ [PASS] 34. DA/EN/DE sprogfiler (lang/*.json)
+
+SIKKERHED
+ [PASS] 35. Ingen hardkodede API-nøgler (INDSÆT_DIN_... placeholders)
+ [PASS] 36. Ingen Supabase integration
+ [PASS] 37. Brevo via Cloudflare Worker proxy (ingen direkte API-kald)
+
+FILER
+ [PASS] 38. index.html (861 KB – inkl. v14 base64 hero)
+ [PASS] 39. sw.js (egc-v2.0.2 cache-version)
+ [PASS] 40. manifest.json med ikoner
+ [PASS] 41. PWA ikoner: icon-192.png, icon-512.png, icon-180.png
+
+------------------------------------------------------
+Begrænsninger og kendte mangler:
+ - Brevo API: Kræver opsætning af Cloudflare Worker med Brevo API-nøgle
+ - Google Apps Script URL: Skal indsættes i CFG.APPS_SCRIPT_URL
+ - Cloudflare Worker URL: Skal indsættes i CFG.WORKER_URL
+ - Visuel sammenligning på fysisk enhed: Ikke automatisk testet
+
+Godkendelse:
+ - Publicering på GitHub kræver manuel godkendelse
+ - v14-backup bevaret uændret på /mnt/user-data/outputs/egc-v14-backup.html
+======================================================

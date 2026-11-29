@@ -1833,8 +1833,208 @@ section.hero { margin-top: 0 }
 }
 .icon-circle-sm svg{width:16px;height:16px;display:block}
 </style>
+
+  <!-- EGC 2.0.2: PWA + SEO additions -->
+  <meta name="description" content="Ebeltoft Golf Club – 18 huller i hjertet af Mols Bjerge. Book greenfee, bliv medlem, og oplev golf i naturskønne omgivelser ved Ebeltoft Vig.">
+  <meta name="theme-color" content="#1a2e1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EGC Golf">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/">
+  <meta property="og:title" content="Ebeltoft Golf Club – Golf i Mols Bjerge">
+  <meta property="og:description" content="18 huller i hjertet af Mols Bjerge. Book greenfee, bliv medlem, og oplev golf ved Ebeltoft Vig.">
+  <meta property="og:image" content="icons/icon-512.png">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="da" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=da">
+  <link rel="alternate" hreflang="en" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=en">
+  <link rel="alternate" hreflang="de" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/?lang=de">
+  <link rel="alternate" hreflang="x-default" href="https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsClub",
+  "name": "Ebeltoft Golf Club",
+  "alternateName": "EGC",
+  "description": "18-hullers golfbane med havudsigt over Ebeltoft Vig i Mols Bjerge",
+  "url": "https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/",
+  "telephone": "+4571781006",
+  "email": "sekretariat@ebeltoft-golfclub.dk",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gl. Egholmvej 1",
+    "addressLocality": "Ebeltoft",
+    "postalCode": "8400",
+    "addressCountry": "DK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 56.1958,
+    "longitude": 10.6835
+  },
+  "sport": "Golf",
+  "numberOfHoles": 18,
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
+  },
+  "sameAs": ["https://www.golfbox.dk"]
+}
+</script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          nw && nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              const b = document.getElementById('sw-update-banner');
+              if (b) b.style.display = 'flex';
+            }
+          });
+        });
+      });
+      navigator.serviceWorker.addEventListener('message', e => {
+        if (e.data && e.data.type === 'SW_UPDATED') {
+          const b = document.getElementById('sw-update-banner');
+          if (b) b.style.display = 'flex';
+        }
+      });
+    }
+  </script>
+
+<style id="egc-202-new">
+/* =====================================================
+   EGC 2.0.2 — Supplementary CSS
+   New features on top of v14's CSS foundation
+   ===================================================== */
+
+/* --- Infobar marquee --- */
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+#infobar-wrap{transition:height .3s}
+
+/* --- Language switcher --- */
+.lang-sw{display:flex;gap:4px;align-items:center;margin-left:10px}
+.lang-btn{background:transparent;border:1px solid rgba(201,168,76,.4);color:rgba(255,255,255,.75);font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 8px;border-radius:3px;cursor:pointer;transition:all .2s;font-family:inherit}
+.lang-btn:hover,.lang-btn.active{background:var(--gold);border-color:var(--gold);color:#1a2e1a}
+@media(max-width:768px){.lang-sw{display:none}}
+
+/* --- Weather widget responsive --- */
+@media(max-width:600px){
+  .egc-weather-grid{grid-template-columns:1fr!important}
+}
+
+/* --- PWA install banner --- */
+#pwa-banner{position:fixed;bottom:0;left:0;right:0;background:var(--g-dark);border-top:2px solid var(--gold);padding:14px 20px;z-index:19999;display:none;align-items:center;gap:16px;box-shadow:0 -4px 20px rgba(0,0,0,.4)}
+#pwa-banner svg{flex-shrink:0}
+#pwa-banner-text{flex:1;font-size:14px;color:#fff;line-height:1.4}
+#pwa-banner-text strong{display:block;font-size:15px;font-family:var(--fd,Georgia,serif);color:var(--gold)}
+#pwa-install-btn{background:var(--gold);color:#1a2e1a;border:none;padding:10px 20px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .2s}
+#pwa-install-btn:hover{background:var(--gold-l)}
+#pwa-dismiss-btn{background:transparent;border:none;color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;padding:4px 8px;line-height:1}
+#pwa-banner.show{display:flex}
+
+/* --- SW update banner --- */
+#sw-update-bar{position:fixed;top:0;left:0;right:0;background:#1a3a1a;border-bottom:2px solid var(--gold);padding:10px 20px;z-index:20000;display:none;align-items:center;justify-content:center;gap:16px;font-size:13px;color:#fff}
+#sw-update-bar.show{display:flex}
+#sw-update-bar button{background:var(--gold);color:#1a2e1a;border:none;padding:6px 16px;border-radius:4px;font-weight:700;font-size:12px;cursor:pointer}
+
+/* --- Welcome popup --- */
+#welcome-popup{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:19998;display:none;align-items:center;justify-content:center;padding:20px}
+#welcome-popup.show{display:flex}
+#welcome-popup-inner{background:#fff;border-radius:16px;max-width:480px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#welcome-popup-header{background:var(--g-dark);padding:28px 28px 20px;text-align:center;position:relative}
+#welcome-popup-header h2{color:var(--gold);font-family:var(--fd,Georgia,serif);font-size:1.6rem;margin:0 0 6px}
+#welcome-popup-header p{color:rgba(255,255,255,.8);font-size:14px;margin:0}
+#welcome-popup-close{position:absolute;top:12px;right:14px;background:transparent;border:none;color:rgba(255,255,255,.6);font-size:22px;cursor:pointer;line-height:1}
+#welcome-popup-body{padding:24px 28px}
+#welcome-popup-body p{font-size:15px;color:#333;line-height:1.6;margin:0 0 20px}
+#welcome-popup-footer{padding:0 28px 24px;display:flex;gap:10px;justify-content:flex-end}
+#welcome-popup-footer label{display:flex;align-items:center;gap:6px;font-size:13px;color:#666;cursor:pointer;margin-right:auto}
+#popup-dismiss-btn{background:var(--g-dark);color:#fff;border:none;padding:10px 24px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer}
+
+/* --- AI Chatbot FAB & window --- */
+#chat-fab{position:fixed;bottom:80px;right:20px;width:54px;height:54px;border-radius:50%;background:var(--g-dark);border:2px solid var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.4);z-index:9999;transition:transform .2s}
+#chat-fab:hover{transform:scale(1.1)}
+#chat-window{position:fixed;bottom:144px;right:20px;width:340px;max-width:calc(100vw - 32px);background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.3);z-index:9999;display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(0,0,0,.1)}
+#chat-window.open{display:flex}
+#chat-header{background:var(--g-dark);padding:14px 16px;display:flex;align-items:center;gap:10px}
+#chat-header-info{flex:1}
+#chat-header-info strong{display:block;color:var(--gold);font-size:14px;font-family:var(--fd,Georgia,serif)}
+#chat-header-info span{color:rgba(255,255,255,.65);font-size:12px}
+#chat-close-btn{background:transparent;border:none;color:rgba(255,255,255,.6);font-size:20px;cursor:pointer}
+#chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:280px;min-height:160px}
+.chat-msg{padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.5;max-width:88%}
+.chat-msg.bot{background:#f0f4f0;color:#1a2e1a;align-self:flex-start;border-bottom-left-radius:2px}
+.chat-msg.user{background:var(--g-dark);color:#fff;align-self:flex-end;border-bottom-right-radius:2px}
+#chat-input-row{display:flex;border-top:1px solid #eee;padding:8px}
+#chat-input{flex:1;border:none;outline:none;padding:8px 10px;font-size:13px;border-radius:6px;background:#f8f8f8}
+#chat-send-btn{background:var(--g-dark);color:var(--gold);border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:16px;margin-left:6px}
+
+/* --- Toast notifications --- */
+#toast-container{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:20001;display:flex;flex-direction:column-reverse;gap:8px;pointer-events:none}
+.toast{background:#1a2e1a;color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;border-left:3px solid var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.3);opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:auto}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* --- Scroll-reveal --- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}
+.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal.visible{opacity:1;transform:none;transition:none}}
+
+/* --- Golf ball with EGC logo animation --- */
+.ball-wrap{position:relative;width:60px;height:60px;flex-shrink:0}
+.ball-3d{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0%,#e8e8e8 55%,#c0c0c0 100%);box-shadow:inset -6px -6px 14px rgba(0,0,0,.25),inset 3px 3px 8px rgba(255,255,255,.8),4px 8px 16px rgba(0,0,0,.3);animation:ballRoll 1.8s linear infinite;position:relative;overflow:hidden}
+.ball-3d::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(180,180,200,.18) 0deg 10deg,transparent 10deg 20deg);animation:ballRoll 1.8s linear infinite}
+.ball-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;letter-spacing:-.5px;color:rgba(29,66,29,.85);font-family:var(--fd,Georgia,serif);line-height:1;text-align:center;animation:logoSpin 1.8s linear infinite;user-select:none;pointer-events:none}
+.ball-logo span{display:block}
+@keyframes ballRoll{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes logoSpin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.ball-shadow{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:40px;height:8px;background:rgba(0,0,0,.2);border-radius:50%;animation:shadowPulse 1.8s ease-in-out infinite}
+@keyframes shadowPulse{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.2}50%{transform:translateX(-50%) scaleX(.8);opacity:.35}}
+
+/* --- Ken Burns hero enhancement --- */
+@keyframes kenBurns{
+  0%{transform:scale(1) translate(0,0)}
+  33%{transform:scale(1.04) translate(-1%,.5%)}
+  66%{transform:scale(1.06) translate(.8%,-.3%)}
+  100%{transform:scale(1) translate(0,0)}
+}
+#heroFallbackBg.kb-active{animation:kenBurns 20s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#heroFallbackBg.kb-active{animation:none}}
+
+/* --- GDPR page fixes --- */
+.pg[data-p="gdpr"] .sec-inner,
+#pg-gdpr .sec-inner{max-width:860px;padding:0 24px}
+.gdpr-acc-btn{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(0,0,0,.12);padding:16px 0;text-align:left;font-size:16px;font-weight:600;color:var(--g-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.gdpr-acc-btn::after{content:'＋';font-size:18px;color:var(--g-mid);transition:transform .2s}
+.gdpr-acc-btn.open::after{content:'－'}
+.gdpr-acc-body{display:none;padding:14px 0 20px;font-size:15px;line-height:1.75;color:#333;border-bottom:1px solid rgba(0,0,0,.08)}
+.gdpr-acc-body.show{display:block}
+.gdpr-acc-body p{margin-bottom:12px}
+.gdpr-acc-body ul{padding-left:22px;margin-bottom:12px}
+.gdpr-acc-body li{margin-bottom:6px}
+
+/* --- Responsive tweaks for subpages --- */
+.sec-inner{max-width:1100px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+@media(max-width:600px){.sec-inner{padding:0 16px}}
+</style>
+
 </head>
 <body>
+
+<!-- ░ EGC 2.0.2: INFOBAR ░ -->
+<div id="infobar-wrap" style="display:none;background:var(--g-mid);overflow:hidden;white-space:nowrap;position:sticky;top:0;z-index:10001;height:36px;line-height:36px">
+  <div id="infobar-track" style="display:inline-block;padding-left:100%;animation:marquee 30s linear infinite;font-size:13px;color:var(--gold-l);letter-spacing:0.3px">
+    <span id="infobar-text"></span>
+  </div>
+</div>
 
 <header id="site-header">
 <!-- ░ UTILITY STRIP ░ -->
@@ -2016,6 +2216,13 @@ section.hero { margin-top: 0 }
     <button type="button" onclick="goTo('klubarkiv');return false;">Klubarkiv &amp; dokumenter <span>→</span></button>
     <button type="button" onclick="openGdpr();return false;">GDPR &amp; Privatliv <span>→</span></button>
     <a href="https://www.golfbox.dk" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;color:var(--g-dark);text-decoration:none;border-bottom:1px solid var(--sand-d);font-size:14px;font-weight:600">Book Tid i GolfBox <span>↗</span></a>
+
+    <!-- EGC 2.0.2: Sprogvælger -->
+    <div class="lang-sw" style="display:flex;gap:4px;align-items:center;margin-left:10px">
+      <button type="button" class="lang-btn" onclick="setLang('da');return false;" id="lang-da" title="Dansk" style="background:var(--gold);color:var(--g-dark);border:none;border-radius:4px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:0.5px">DA</button>
+      <button type="button" class="lang-btn" onclick="setLang('en');return false;" id="lang-en" title="English" style="background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.3);border-radius:4px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:0.5px">EN</button>
+      <button type="button" class="lang-btn" onclick="setLang('de');return false;" id="lang-de" title="Deutsch" style="background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.3);border-radius:4px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:0.5px">DE</button>
+    </div>
   </div>
 </nav>
 </header>
@@ -2030,7 +2237,7 @@ section.hero { margin-top: 0 }
 
 <section class="hero">
 
-    <div class="hero-bg" id="heroFallbackBg"></div>
+    <div class="hero-bg kb-active" id="heroFallbackBg"></div>
 
     <div class="hero-ov"></div>
     <div class="hero-c">
@@ -2042,7 +2249,18 @@ section.hero { margin-top: 0 }
         <button type="button" class="btn btn-white" onclick="goTo('bliv-medlem');return false;">BLIV MEDLEM</button>
       </div>
     </div>
-    <div class="hero-stats">
+    
+  <!-- EGC 2.0.2: Golf Ball Animation with EGC Logo -->
+  <div style="position:absolute;top:16px;right:20px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:0">
+    <div class="ball-wrap">
+      <div class="ball-3d">
+        <div class="ball-logo"><span>EGC</span></div>
+      </div>
+      <div class="ball-shadow"></div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
       <div class="hero-stat"><div class="num">18</div><div class="lbl">Huller</div></div>
       <div class="hero-stat"><div class="num">385</div><div class="lbl">Medlemmer</div></div>
       <div class="hero-stat"><div class="num">Par 68</div><div class="lbl">Banen</div></div>
@@ -2073,6 +2291,39 @@ section.hero { margin-top: 0 }
 
     </div>
   </div>
+
+
+  <!-- EGC 2.0.2: VEJR OG BANESTATUS WIDGET -->
+  <section style="background:var(--g-dark);padding:28px 20px 24px">
+    <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <!-- Vejrkort -->
+      <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:18px 20px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <span style="font-size:22px">🌤</span>
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin-bottom:1px">Vejr i Ebeltoft</div>
+            <div id="weather-temp" style="font-family:var(--fd,Georgia,serif);font-size:28px;color:#fff;line-height:1">–°C</div>
+          </div>
+          <div id="weather-icon" style="margin-left:auto;font-size:32px">⏳</div>
+        </div>
+        <div id="weather-details" style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.8">Henter vejrdata…</div>
+        <div id="weather-forecast" style="display:flex;gap:8px;margin-top:12px;overflow-x:auto"></div>
+        <div style="margin-top:10px">
+          <a href="https://www.dmi.dk/lokation/show/da/2621873/Ebeltoft/" target="_blank" rel="noopener" style="font-size:11px;color:var(--gold-l);text-decoration:none">📡 DMI Radar Ebeltoft ↗</a>
+        </div>
+      </div>
+      <!-- Banestatus -->
+      <div id="course-status-card" style="background:rgba(255,255,255,0.08);border-radius:12px;padding:18px 20px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin-bottom:10px">Banestatus</div>
+        <div id="weather-course-status" style="font-size:28px;font-family:var(--fd,Georgia,serif);color:#fff;margin-bottom:6px">🟢 Åben</div>
+        <div id="weather-course-note" style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.6">Henter banestatus…</div>
+        <div id="weather-course-stale" style="display:none;margin-top:8px;font-size:11px;color:#f5a623;background:rgba(245,166,35,0.12);border-radius:6px;padding:6px 10px">⚠ Banestatus ikke bekræftet aktuel</div>
+        <div style="margin-top:12px">
+          <a href="https://www.golfbox.dk" target="_blank" rel="noopener" style="font-size:11px;color:var(--gold-l);text-decoration:none;font-weight:600">📅 Book tid i GolfBox ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- BANEFAKTA -->
   <section class="sec" style="background:var(--white);padding:52px 24px 48px">
@@ -2783,7 +3034,7 @@ section.hero { margin-top: 0 }
 <!-- ╔══════════════════╗
      ║  KVINDER & GOLF  ║
      ╚══════════════════╝ -->
-<div <div id="pg-kvinder-golf" class="pg">
+<div id="pg-kvinder-golf" class="pg">
   <section class="sec" style="background:linear-gradient(160deg,#4a1a42 0%,#6b2d5a 60%,#8b3d72 100%);padding:72px 24px 56px;text-align:center">
     <div style="max-width:800px;margin:0 auto">
       <span style="font-size:11px;color:rgba(255,200,230,0.8);letter-spacing:2.5px;text-transform:uppercase;display:block;margin-bottom:16px">Ebeltoft Golf Club</span>
@@ -8314,6 +8565,1350 @@ function closeVedtaegter() {
 
 <!-- MARKETING DETAIL MODAL -->
 
+
+
+<script>
+/* ═══════════════════════════════════════════════
+   EGC 2.0 – CONFIGURATION
+═══════════════════════════════════════════════ */
+const CFG = {
+  APPS_SCRIPT_URL: 'INDSÆT_DIN_GOOGLE_APPS_SCRIPT_URL_HER',
+  WORKER_URL: 'INDSÆT_DIN_CLOUDFLARE_WORKER_URL_HER',
+  WEATHER_LAT: 56.1958,
+  WEATHER_LON: 10.6835,
+  WEATHER_CACHE_MIN: 30,
+  COURSE_STATUS_STALE_MIN: 240, // 4 hours
+  TIMEZONE: 'Europe/Copenhagen',
+  VERSION: '2.0.2',
+  GDPR_KEY: 'egc_gdpr_v2',
+  LANG_KEY: 'egc_lang',
+  POPUP_KEY: 'egc_popup_dismissed',
+  INSTALL_KEY: 'egc_pwa_install_dismissed',
+  ADMIN_TOKEN_KEY: 'egc_admin_token'
+};
+
+/* ═══════════════════════════════════════════════
+   i18n – LANGUAGE SYSTEM
+═══════════════════════════════════════════════ */
+let i18n = {};
+let currentLang = 'da';
+
+async function loadLang(lang) {
+  try {
+    const r = await fetch(`lang/${lang}.json`);
+    if (!r.ok) throw new Error();
+    i18n = await r.json();
+    currentLang = lang;
+    try { localStorage.setItem(CFG.LANG_KEY, lang); } catch(e) {}
+    applyTranslations();
+    updateHreflang(lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = i18n._meta?.dir || 'ltr';
+    // Update lang buttons
+    document.querySelectorAll('.nav-lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+  } catch(e) {
+    console.warn('i18n load failed for', lang);
+  }
+}
+
+function t(key) {
+  return i18n[key] || key;
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (i18n[key]) el.textContent = i18n[key];
+  });
+  // Update meta
+  if (i18n.meta_home_title) document.title = i18n.meta_home_title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && i18n.meta_home_desc) metaDesc.content = i18n.meta_home_desc;
+  // Chat placeholder
+  const chatInput = document.getElementById('chat-input');
+  if (chatInput && i18n.chat_placeholder) chatInput.placeholder = i18n.chat_placeholder;
+}
+
+function setLang(lang) {
+  loadLang(lang);
+  // Update URL param
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState({}, '', url);
+  if (window.innerWidth <= 1100) toggleMobileMenu(false);
+}
+
+function updateHreflang(lang) {
+  const page = new URL(location.href).searchParams.get('p') || '';
+  const base = 'https://johnfinmann-ctrl.github.io/Ebeltoft-Golfklub/';
+  const langs = ['da','en','de'];
+  langs.forEach(l => {
+    let el = document.querySelector(`link[hreflang="${l}"]`);
+    if (!el) return;
+    const u = page ? `${base}?p=${page}&lang=${l}` : `${base}?lang=${l}`;
+    el.href = u;
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   SPA NAVIGATION
+═══════════════════════════════════════════════ */
+function goTo(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  // Show target
+  const target = document.getElementById('pg-' + pageId);
+  if (target) {
+    target.classList.add('on');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  // Update URL
+  const url = new URL(location.href);
+  if (pageId === 'forside') {
+    url.searchParams.delete('p');
+  } else {
+    url.searchParams.set('p', pageId);
+  }
+  history.pushState({page: pageId}, '', url);
+  // Close mobile menu
+  toggleMobileMenu(false);
+  // Update active state in nav
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  // Lazy-load page content
+  lazyLoadPage(pageId);
+  // Track admin
+  if (pageId === 'admin') initAdminPage();
+}
+
+function lazyLoadPage(pageId) {
+  if (pageId === 'arrangementer') loadEvents('full');
+  if (pageId === 'frivillig') loadVolunteers();
+  if (pageId === 'turneringer') loadTournaments();
+}
+
+function handlePopstate(e) {
+  const p = new URL(location.href).searchParams.get('p') || 'forside';
+  goTo(p);
+}
+window.addEventListener('popstate', handlePopstate);
+
+/* ═══════════════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════════════ */
+function toggleMobileMenu(force) {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('hamburger-btn');
+  const isOpen = menu.classList.contains('open');
+  const shouldOpen = force !== undefined ? force : !isOpen;
+  menu.classList.toggle('open', shouldOpen);
+  btn.classList.toggle('open', shouldOpen);
+  btn.setAttribute('aria-expanded', shouldOpen);
+  menu.setAttribute('aria-hidden', !shouldOpen);
+  document.body.style.overflow = shouldOpen ? 'hidden' : '';
+}
+
+/* ═══════════════════════════════════════════════
+   NAVBAR SCROLL
+═══════════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 50);
+}, {passive: true});
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════ */
+function initScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.scroll-reveal').forEach(el => obs.observe(el));
+}
+
+/* ═══════════════════════════════════════════════
+   DATE MANAGEMENT (Copenhagen timezone)
+═══════════════════════════════════════════════ */
+function nowCPH() {
+  return new Date(new Date().toLocaleString('en-US', {timeZone: CFG.TIMEZONE}));
+}
+
+function isActive(item) {
+  const now = nowCPH();
+  if (item.publishFrom && new Date(item.publishFrom) > now) return false;
+  if (item.expiresAt && new Date(item.expiresAt) < now) return false;
+  if (item.status && item.status !== 'published') return false;
+  return true;
+}
+
+function isFuture(dateStr) {
+  return new Date(dateStr) > nowCPH();
+}
+
+function formatDateDK(dateStr) {
+  if (!dateStr) return '';
+  try {
+    return new Date(dateStr).toLocaleDateString('da-DK', {
+      day: 'numeric', month: 'long', year: 'numeric',
+      timeZone: CFG.TIMEZONE
+    });
+  } catch(e) { return dateStr; }
+}
+
+function formatDateTimeDK(dateStr) {
+  if (!dateStr) return '';
+  try {
+    return new Date(dateStr).toLocaleString('da-DK', {
+      day: 'numeric', month: 'long', year: 'numeric',
+      hour: '2-digit', minute: '2-digit',
+      timeZone: CFG.TIMEZONE
+    });
+  } catch(e) { return dateStr; }
+}
+
+/* ═══════════════════════════════════════════════
+   APPS SCRIPT API
+═══════════════════════════════════════════════ */
+async function apiGet(action) {
+  if (!CFG.APPS_SCRIPT_URL || CFG.APPS_SCRIPT_URL.startsWith('INDSÆT')) {
+    throw new Error('Apps Script URL ikke konfigureret');
+  }
+  const url = `${CFG.APPS_SCRIPT_URL}?action=${action}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('API fejl: ' + r.status);
+  return r.json();
+}
+
+async function apiPost(action, data) {
+  if (!CFG.APPS_SCRIPT_URL || CFG.APPS_SCRIPT_URL.startsWith('INDSÆT')) {
+    throw new Error('Apps Script URL ikke konfigureret');
+  }
+  const r = await fetch(CFG.APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action, ...data})
+  });
+  if (!r.ok) throw new Error('API fejl: ' + r.status);
+  return r.json();
+}
+
+/* ═══════════════════════════════════════════════
+   WEATHER
+═══════════════════════════════════════════════ */
+const WEATHER_CACHE_KEY = 'egc_weather_cache';
+
+function getWMOIcon(wmo) {
+  if (wmo <= 1) return '☀️';
+  if (wmo <= 3) return '⛅';
+  if (wmo <= 48) return '🌫️';
+  if (wmo <= 67) return '🌧️';
+  if (wmo <= 77) return '🌨️';
+  if (wmo <= 82) return '🌦️';
+  if (wmo <= 99) return '⛈️';
+  return '🌡️';
+}
+
+async function loadWeather() {
+  // Check cache
+  try {
+    const cached = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || '{}');
+    if (cached.ts && Date.now() - cached.ts < CFG.WEATHER_CACHE_MIN * 60000) {
+      renderWeather(cached.data);
+      return;
+    }
+  } catch(e) {}
+
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${CFG.WEATHER_LAT}&longitude=${CFG.WEATHER_LON}&hourly=temperature_2m,precipitation_probability,precipitation,windspeed_10m,windgusts_10m,weathercode&forecast_days=1&timezone=Europe%2FCopenhagen&models=best_match`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error();
+    const data = await r.json();
+    try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ts: Date.now(), data})); } catch(e) {}
+    renderWeather(data);
+  } catch(e) {
+    document.getElementById('forecast-row').innerHTML = `<p class="empty-state">${t('weather_error') || 'Vejrdata ikke tilgængeligt'}</p>`;
+  }
+}
+
+function renderWeather(data) {
+  const h = data.hourly;
+  const now = nowCPH();
+  const nowH = now.getHours();
+  // Show next 5 hours
+  const times = h.time || [];
+  const items = [];
+  for (let i = 0; i < times.length && items.length < 5; i++) {
+    const t = new Date(times[i] + ':00');
+    if (t.getHours() >= nowH && t.toDateString() === now.toDateString()) {
+      items.push({
+        time: t.toLocaleTimeString('da-DK', {hour:'2-digit',minute:'2-digit',timeZone:CFG.TIMEZONE}),
+        temp: Math.round(h.temperature_2m[i]),
+        precip: h.precipitation_probability[i],
+        wind: Math.round(h.windspeed_10m[i]),
+        gusts: Math.round(h.windgusts_10m[i]),
+        wmo: h.weathercode[i]
+      });
+    }
+  }
+
+  document.getElementById('weather-updated-text').textContent =
+    `${t('weather_updated') || 'Opdateret'}: ${now.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'})}`;
+
+  if (items.length === 0) {
+    document.getElementById('forecast-row').innerHTML = '<p class="empty-state">Ingen vejrdata for i dag</p>';
+    return;
+  }
+
+  document.getElementById('forecast-row').innerHTML = items.map(item => `
+    <div class="forecast-item">
+      <div class="forecast-time">${item.time}</div>
+      <div class="forecast-icon">${getWMOIcon(item.wmo)}</div>
+      <div class="forecast-temp">${item.temp}°C</div>
+      <div class="forecast-detail">💧 ${item.precip}%</div>
+      <div class="forecast-detail">💨 ${item.wind} km/t</div>
+      ${item.gusts > item.wind + 5 ? `<div class="forecast-detail" style="color:#ffb74d">Vindstød ${item.gusts}</div>` : ''}
+    </div>
+  `).join('');
+
+  // Update shortcut card
+  const scStatus = document.getElementById('sc-weather-status');
+  if (scStatus && items[0]) {
+    scStatus.textContent = `${items[0].temp}°C · ${getWMOIcon(items[0].wmo)}`;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   COURSE STATUS
+═══════════════════════════════════════════════ */
+async function loadCourseStatus() {
+  try {
+    const data = await apiGet('getPublicStatus');
+    renderCourseStatus(data);
+  } catch(e) {
+    renderCourseStatus({status:'unknown', note:'', updatedAt: null});
+  }
+}
+
+function renderCourseStatus(data) {
+  const box = document.getElementById('course-status-box');
+  const val = document.getElementById('course-status-value');
+  const note = document.getElementById('course-status-note');
+  const stale = document.getElementById('course-status-stale');
+
+  const statusMap = {
+    open: {cls:'open', text: t('course_open') || 'Banen er ÅBEN'},
+    closed: {cls:'closed', text: t('course_closed') || 'Banen er LUKKET'},
+    limited: {cls:'limited', text: t('course_limited') || 'Begrænset adgang'},
+    unknown: {cls:'unknown', text: t('course_unknown') || 'Banestatus ukendt – kontakt sekretariatet'}
+  };
+
+  const s = statusMap[data.status] || statusMap.unknown;
+  box.className = `course-status-box ${s.cls}`;
+  val.className = `course-status-value ${s.cls}`;
+  val.textContent = s.text;
+  note.textContent = data.note || '';
+
+  // Check staleness
+  const isStale = !data.updatedAt ||
+    (Date.now() - new Date(data.updatedAt).getTime()) > CFG.COURSE_STATUS_STALE_MIN * 60000;
+  stale.classList.toggle('hidden', !isStale);
+}
+
+/* ═══════════════════════════════════════════════
+   INFO BAR
+═══════════════════════════════════════════════ -->
+async function loadInfobar() {
+  try {
+    const data = await apiGet('getPublicInfobar');
+    if (data && data.text && isActive(data)) {
+      const bar = document.getElementById('info-bar');
+      const track = document.getElementById('info-bar-track');
+      track.textContent = data.text + '   ·   ' + data.text; // repeat for seamless scroll
+      bar.classList.add('visible');
+      document.body.classList.add('has-infobar');
+    }
+  } catch(e) {}
+}
+
+/* ═══════════════════════════════════════════════
+   POPUP
+═══════════════════════════════════════════════ */
+async function loadPopup() {
+  try {
+    const data = await apiGet('getPublicPopup');
+    if (!data || !data.title) return;
+    if (!isActive(data)) return;
+    // Check dismissal
+    try {
+      const dismissed = JSON.parse(localStorage.getItem(CFG.POPUP_KEY) || '{}');
+      if (dismissed[data.id] && dismissed[data.id] > Date.now()) return;
+    } catch(e) {}
+    // Show after 2s
+    setTimeout(() => {
+      document.getElementById('popup-modal-title').textContent = data.title;
+      document.getElementById('popup-modal-body').textContent = data.body;
+      document.getElementById('popup-modal').dataset.popupId = data.id;
+      openModal('popup-modal');
+    }, 2000);
+  } catch(e) {}
+}
+
+function dismissPopup() {
+  const id = document.getElementById('popup-modal').dataset.popupId;
+  if (id) {
+    try {
+      const d = JSON.parse(localStorage.getItem(CFG.POPUP_KEY) || '{}');
+      d[id] = Date.now() + 7 * 24 * 60 * 60 * 1000; // 7 days
+      localStorage.setItem(CFG.POPUP_KEY, JSON.stringify(d));
+    } catch(e) {}
+  }
+  closeModal('popup-modal');
+}
+
+/* ═══════════════════════════════════════════════
+   EVENTS
+═══════════════════════════════════════════════ */
+let eventsCache = null;
+
+async function loadEvents(mode = 'fp') {
+  try {
+    const data = eventsCache || await apiGet('getPublicEvents');
+    eventsCache = data;
+    const now = nowCPH();
+    const upcoming = (data.events || []).filter(e => isActive(e) && isFuture(e.date));
+    const past = (data.events || []).filter(e => !isFuture(e.date)).slice(-5);
+
+    if (mode === 'fp') {
+      renderEventsGrid('fp-events-grid', upcoming.slice(0,3));
+    } else {
+      renderEventsGrid('events-grid-full', upcoming);
+      if (past.length) {
+        document.getElementById('events-archive-section').style.display = 'block';
+        renderEventsGrid('events-archive-grid', past, true);
+      }
+    }
+  } catch(e) {
+    const grid = document.getElementById(mode === 'fp' ? 'fp-events-grid' : 'events-grid-full');
+    if (grid) grid.innerHTML = `<p class="empty-state">${t('events_none') || 'Ingen kommende arrangementer'}</p>`;
+  }
+}
+
+function renderEventsGrid(containerId, events, isPast = false) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  if (!events || events.length === 0) {
+    grid.innerHTML = `<p class="empty-state">${t('events_none') || 'Ingen kommende arrangementer'}</p>`;
+    return;
+  }
+
+  grid.innerHTML = events.map(ev => {
+    const d = new Date(ev.date);
+    const day = d.getDate();
+    const month = d.toLocaleDateString('da-DK', {month:'short'});
+    const deadlinePassed = ev.deadline && new Date(ev.deadline) < nowCPH();
+    const registrations = ev.registrationCount || 0;
+    const isFull = ev.maxParticipants > 0 && registrations >= ev.maxParticipants;
+    const userReg = isUserRegistered(ev.id);
+
+    return `
+      <article class="event-card">
+        <div style="display:flex;gap:.7rem;align-items:flex-start">
+          <div class="event-date-badge">
+            <span class="day">${day}</span>
+            <span class="month">${month}</span>
+          </div>
+          <div style="flex:1">
+            <h3 class="event-title">${escHtml(ev.title)}</h3>
+            <div class="event-meta">
+              ${ev.location ? `📍 ${escHtml(ev.location)}<br>` : ''}
+              🕐 ${formatDateTimeDK(ev.date)}
+              ${ev.maxParticipants > 0 ? `<br>👥 ${registrations}/${ev.maxParticipants} tilmeldte` : ''}
+              ${ev.deadline ? `<br>⏰ Frist: ${formatDateTimeDK(ev.deadline)}` : ''}
+            </div>
+          </div>
+        </div>
+        ${ev.description ? `<p style="font-size:.82rem;color:var(--text-m);margin:.4rem 0 .8rem;line-height:1.5">${escHtml(ev.description)}</p>` : ''}
+        <div class="event-actions">
+          ${isPast ? '' : isFull ? `<span class="event-full-badge">${t('events_full') || 'Fuldt booket'}</span>` :
+            deadlinePassed ? `<span class="event-full-badge" style="background:#fff3e0;color:#e65100">${t('events_deadline_passed') || 'Tilmeldingsfrist udløbet'}</span>` :
+            userReg ?
+              `<button class="btn btn-sm btn-danger" onclick="unregisterEvent('${ev.id}','${escHtml(ev.title)}')">${t('events_unregister') || 'Frameld'}</button>` :
+              `<button class="btn btn-sm btn-primary" onclick="registerEvent('${ev.id}','${escHtml(ev.title)}')">${t('events_register') || 'Tilmeld'}</button>`
+          }
+          ${!isPast ? `<button class="btn btn-sm" style="background:rgba(0,0,0,.07)" onclick="addToCalendar('${ev.id}','${escHtml(ev.title)}','${ev.date}','${escHtml(ev.location||'Ebeltoft Golf Club')}')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Kalender
+          </button>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// Registration – stored locally per session for no-login UX
+// Real double-booking prevention via Apps Script
+let sessionRegistrations = {};
+try { sessionRegistrations = JSON.parse(sessionStorage.getItem('egc_regs') || '{}'); } catch(e) {}
+
+function isUserRegistered(eventId) {
+  return !!sessionRegistrations[eventId];
+}
+
+async function registerEvent(eventId, eventTitle) {
+  if (isUserRegistered(eventId)) {
+    showToast(t('events_duplicate') || 'Allerede tilmeldt', 'info');
+    return;
+  }
+  const name = prompt('Dit navn:');
+  if (!name || !name.trim()) return;
+  const email = prompt('Din e-mail:');
+  if (!email || !email.trim()) return;
+
+  try {
+    const res = await apiPost('register', {eventId, name: name.trim(), email: email.trim()});
+    if (res.error === 'duplicate') {
+      showToast(t('events_duplicate') || 'Allerede tilmeldt', 'info');
+      return;
+    }
+    if (res.error === 'full') {
+      showToast(t('events_full') || 'Arrangementet er fuldt booket', 'error');
+      return;
+    }
+    sessionRegistrations[eventId] = {name, email, ts: Date.now()};
+    try { sessionStorage.setItem('egc_regs', JSON.stringify(sessionRegistrations)); } catch(e) {}
+    // Show receipt
+    document.getElementById('receipt-modal-body').textContent = `${t('events_receipt_body') || 'Du er tilmeldt'}: ${eventTitle}. Bekræftelse sendt til ${email}.`;
+    openModal('receipt-modal');
+    eventsCache = null; // invalidate cache
+    loadEvents(document.getElementById('pg-arrangementer').classList.contains('on') ? 'full' : 'fp');
+  } catch(e) {
+    showToast('Tilmelding fejlede – prøv igen', 'error');
+  }
+}
+
+async function unregisterEvent(eventId, eventTitle) {
+  if (!confirm(`Vil du framelde dig "${eventTitle}"?`)) return;
+  const reg = sessionRegistrations[eventId];
+  if (!reg) return;
+  try {
+    await apiPost('unregister', {eventId, email: reg.email});
+    delete sessionRegistrations[eventId];
+    try { sessionStorage.setItem('egc_regs', JSON.stringify(sessionRegistrations)); } catch(e) {}
+    showToast('Frameldt ' + eventTitle, 'success');
+    eventsCache = null;
+    loadEvents(document.getElementById('pg-arrangementer').classList.contains('on') ? 'full' : 'fp');
+  } catch(e) {
+    showToast('Framelding fejlede', 'error');
+  }
+}
+
+function addToCalendar(id, title, dateStr, location) {
+  const d = new Date(dateStr);
+  const fmt = d => d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  const end = new Date(d.getTime() + 2 * 60 * 60 * 1000); // +2h
+  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(d)}/${fmt(end)}&location=${encodeURIComponent(location)}&details=${encodeURIComponent('Ebeltoft Golf Club arrangement')}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+/* ═══════════════════════════════════════════════
+   VOLUNTEERS
+═══════════════════════════════════════════════ */
+async function loadVolunteers() {
+  const list = document.getElementById('volunteer-list');
+  if (!list) return;
+  try {
+    const data = await apiGet('getPublicVolunteers');
+    const tasks = (data.volunteers || []).filter(v => isActive(v) && isFuture(v.date));
+    if (!tasks.length) {
+      list.innerHTML = `<p class="empty-state">${t('volunteer_none') || 'Ingen åbne frivilligopgaver'}</p>`;
+      return;
+    }
+    list.innerHTML = tasks.map(v => `
+      <div class="volunteer-card">
+        <div class="volunteer-title">${escHtml(v.title)}</div>
+        <div class="volunteer-meta">📅 ${formatDateDK(v.date)}${v.contact ? `<br>📞 ${escHtml(v.contact)}` : ''}</div>
+        ${v.description ? `<p style="font-size:.82rem;color:var(--text-m);margin:.4rem 0">${escHtml(v.description)}</p>` : ''}
+        <button class="btn btn-sm btn-green" onclick="signupVolunteer('${v.id}','${escHtml(v.title)}')">
+          ${t('volunteer_register') || 'Tilmeld dig'}
+        </button>
+      </div>
+    `).join('');
+  } catch(e) {
+    list.innerHTML = `<p class="empty-state">Kunne ikke hente frivilligopgaver. Kontakt sekretariatet.</p>`;
+  }
+}
+
+async function signupVolunteer(taskId, taskTitle) {
+  const name = prompt('Dit navn:');
+  if (!name || !name.trim()) return;
+  const email = prompt('Din e-mail:');
+  if (!email || !email.trim()) return;
+  try {
+    await apiPost('volunteerSignup', {taskId, name: name.trim(), email: email.trim()});
+    showToast(`Tilmeldt: ${taskTitle}`, 'success');
+  } catch(e) {
+    showToast('Tilmelding fejlede – prøv igen', 'error');
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   TOURNAMENTS
+═══════════════════════════════════════════════ */
+async function loadTournaments() {
+  const list = document.getElementById('tournaments-list');
+  if (!list) return;
+  try {
+    const data = await apiGet('getPublicTournaments');
+    const tours = (data.tournaments || []).filter(t => isActive(t));
+    if (!tours.length) {
+      list.innerHTML = '<p class="empty-state">Ingen turneringer i øjeblikket</p>';
+      return;
+    }
+    list.innerHTML = `<div class="table-responsive"><table class="data-table"><thead><tr><th>Turnering</th><th>Dato</th><th>Link</th></tr></thead><tbody>
+      ${tours.map(t => `<tr>
+        <td><strong>${escHtml(t.title)}</strong>${t.description ? `<br><small style="color:var(--text-l)">${escHtml(t.description)}</small>` : ''}</td>
+        <td>${formatDateDK(t.startDate)}${t.endDate && t.endDate !== t.startDate ? ` – ${formatDateDK(t.endDate)}` : ''}</td>
+        <td>${t.link ? `<a href="${t.link}" target="_blank" rel="noopener" style="color:var(--g-light)">GolfBox →</a>` : '–'}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+  } catch(e) {
+    list.innerHTML = '<p class="empty-state">Kunne ikke hente turneringer</p>';
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   CHATBOT
+═══════════════════════════════════════════════ */
+let chatOpen = false;
+let chatHistory = [];
+let chatRateMin = 0;
+let chatRateDay = 0;
+const CHAT_RATE_MIN = 10;
+const CHAT_RATE_DAY = 50;
+let chatLastReset = {min: Date.now(), day: Date.now()};
+
+const CHAT_FAQ = [
+  {q: ['åben','åbningstid','hvornår'], a: 'Sekretariatet er åbent mandag–fredag kl. 09–15. Café To er normalt åben 09/10–18/20. Ring på 71 78 10 06 for aktuelle tider.'},
+  {q: ['greenfee','pris','koster'], a: 'Greenfee koster fra 320 kr. (hverdag, voksen) til 395 kr. (weekend). Pay & Play (9 huller) fra 195 kr. Book online via GolfBox.'},
+  {q: ['golfbox','book','booking'], a: 'Book starttid på GolfBox: https://www.golfbox.dk – har du brug for hjælp, ring til sekretariatet på 71 78 10 06.'},
+  {q: ['café','cafe','spise','mad'], a: 'Café To er åben for alle og serverer mad og drikkevarer med udsigt over banen. Ring 71 78 10 06 for aktuelle åbningstider.'},
+  {q: ['handicap','hcp'], a: 'Handicap registreres via World Handicap System (WHS). Kontakt sekretariatet for hjælp til registrering.'},
+  {q: ['golfamore'], a: 'Ebeltoft Golf Club er med i GolfAmore-netværket. Besøgende GolfAmore-spillere betaler 270 kr. (hverdag) / 325 kr. (weekend).'},
+  {q: ['tlf','telefon','kontakt','ring'], a: 'Sekretariatet og Café To kan begge nås på 71 78 10 06 (hverdage 09–15).'},
+  {q: ['adresse','vej','find','gps'], a: 'Ebeltoft Golf Club, Gl. Egholmvej 1, 8400 Ebeltoft.'},
+  {q: ['junior','unge','barn'], a: 'Junior-medlemskab (u. 18 år) koster 1.200 kr./år og inkluderer ubegrænset spil og adgang til juniorturneringer.'},
+  {q: ['vejr','bane','status'], a: 'Se aktuel banestatus og vejrudsigt øverst på forsiden. Banestatus opdateres af klubbens administration.'}
+];
+
+function chatFAQMatch(msg) {
+  const m = msg.toLowerCase();
+  for (const item of CHAT_FAQ) {
+    if (item.q.some(kw => m.includes(kw))) return item.a;
+  }
+  return null;
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  const fab = document.getElementById('chat-fab');
+  win.classList.toggle('open', chatOpen);
+  win.setAttribute('aria-hidden', !chatOpen);
+  fab.setAttribute('aria-expanded', chatOpen);
+
+  if (chatOpen && chatHistory.length === 0) {
+    addChatMsg('bot', t('chat_welcome') || 'Hej! Jeg er EGCs AI-assistent. Hvordan kan jeg hjælpe dig?');
+    document.getElementById('chat-input').focus();
+  }
+}
+
+function addChatMsg(role, text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  chatHistory.push({role, content: text});
+  if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.id = 'chat-typing';
+  div.innerHTML = '<div class="chat-typing"><span></span><span></span><span></span></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function hideTyping() {
+  const t = document.getElementById('chat-typing');
+  if (t) t.remove();
+}
+
+function checkChatRate() {
+  const now = Date.now();
+  if (now - chatLastReset.min > 60000) { chatRateMin = 0; chatLastReset.min = now; }
+  if (now - chatLastReset.day > 86400000) { chatRateDay = 0; chatLastReset.day = now; }
+  if (chatRateMin >= CHAT_RATE_MIN) return 'min';
+  if (chatRateDay >= CHAT_RATE_DAY) return 'day';
+  return null;
+}
+
+async function sendChatMsg() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim().slice(0, 300);
+  if (!msg) return;
+  input.value = '';
+  addChatMsg('user', msg);
+
+  // Rate limit check
+  const rateErr = checkChatRate();
+  if (rateErr === 'min') { addChatMsg('bot', t('chat_rate_min') || 'Vent venligst et øjeblik.'); return; }
+  if (rateErr === 'day') { addChatMsg('bot', t('chat_rate_day') || 'Daglig grænse nået.'); return; }
+
+  showTyping();
+  chatRateMin++; chatRateDay++;
+
+  // Try AI worker first
+  if (CFG.WORKER_URL && !CFG.WORKER_URL.startsWith('INDSÆT')) {
+    try {
+      const r = await fetch(CFG.WORKER_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message: msg, history: chatHistory.slice(-6)})
+      });
+      if (r.ok) {
+        const data = await r.json();
+        hideTyping();
+        if (data.error === 'no_kv') {
+          addChatMsg('bot', t('chat_no_kv') || 'AI ikke tilgængelig. Se FAQ nedenfor.');
+        } else if (data.error === 'rate_min') {
+          addChatMsg('bot', t('chat_rate_min') || 'Vent venligst.');
+        } else if (data.error === 'rate_day') {
+          addChatMsg('bot', t('chat_rate_day') || 'Daglig grænse nået.');
+        } else {
+          addChatMsg('bot', data.response || 'Ingen svar modtaget.');
+        }
+        return;
+      }
+    } catch(e) {}
+  }
+
+  // FAQ fallback
+  hideTyping();
+  const faq = chatFAQMatch(msg);
+  if (faq) {
+    addChatMsg('bot', faq);
+  } else {
+    addChatMsg('bot', 'Jeg fandt ikke et præcist svar. Kontakt sekretariatet på 71 78 10 06 (hverdage 09-15) eller book online via GolfBox.dk');
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════════ */
+function initAdminPage() {
+  const token = getAdminToken();
+  if (token) {
+    showAdminPanel();
+    loadAdminData();
+  } else {
+    document.getElementById('admin-login-screen').style.display = 'block';
+    document.getElementById('admin-panel-screen').style.display = 'none';
+  }
+}
+
+function getAdminToken() {
+  try { return sessionStorage.getItem(CFG.ADMIN_TOKEN_KEY); } catch(e) { return null; }
+}
+
+async function adminLogin() {
+  const pwd = document.getElementById('admin-pwd').value;
+  if (!pwd) return;
+  document.getElementById('admin-login-error').style.display = 'none';
+  try {
+    const res = await apiPost('adminLogin', {password: pwd});
+    if (res.token) {
+      try { sessionStorage.setItem(CFG.ADMIN_TOKEN_KEY, res.token); } catch(e) {}
+      document.getElementById('admin-pwd').value = '';
+      showAdminPanel();
+      loadAdminData();
+    } else {
+      document.getElementById('admin-login-error').style.display = 'block';
+    }
+  } catch(e) {
+    document.getElementById('admin-login-error').style.display = 'block';
+  }
+}
+
+async function adminLogout() {
+  const token = getAdminToken();
+  try { await apiPost('adminLogout', {token}); } catch(e) {}
+  try { sessionStorage.removeItem(CFG.ADMIN_TOKEN_KEY); } catch(e) {}
+  document.getElementById('admin-panel-screen').style.display = 'none';
+  document.getElementById('admin-login-screen').style.display = 'block';
+}
+
+function showAdminPanel() {
+  document.getElementById('admin-login-screen').style.display = 'none';
+  document.getElementById('admin-panel-screen').style.display = 'block';
+}
+
+function showAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`admin-tab-${tab}`).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'events-admin') loadAdminEvents();
+  if (tab === 'registrations') loadAdminRegistrations();
+}
+
+async function loadAdminData() {
+  // Load current course status into form
+  try {
+    const data = await apiGet('getPublicStatus');
+    if (data.status) document.getElementById('admin-status-value').value = data.status;
+    if (data.note) document.getElementById('admin-status-note').value = data.note;
+  } catch(e) {}
+}
+
+async function adminSaveCourseStatus() {
+  const token = getAdminToken();
+  const status = document.getElementById('admin-status-value').value;
+  const note = document.getElementById('admin-status-note').value;
+  try {
+    await apiPost('updateCourseStatus', {token, status, note});
+    showToast('Banestatus gemt', 'success');
+    loadCourseStatus();
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+async function adminSaveInfobar() {
+  const token = getAdminToken();
+  const payload = {
+    token,
+    text: document.getElementById('admin-infobar-text').value,
+    startAt: document.getElementById('admin-infobar-start').value,
+    endsAt: document.getElementById('admin-infobar-end').value,
+    status: document.getElementById('admin-infobar-status').value
+  };
+  try {
+    await apiPost('saveInfobar', payload);
+    showToast('Infobar gemt', 'success');
+    loadInfobar();
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+function adminPreviewInfobar() {
+  const text = document.getElementById('admin-infobar-text').value;
+  if (!text) return;
+  document.getElementById('info-bar-track').textContent = text + '   ·   ' + text;
+  document.getElementById('info-bar').classList.add('visible');
+  document.body.classList.add('has-infobar');
+  showToast('Forhåndsvisning aktiv', 'info');
+}
+
+async function adminSavePopup() {
+  const token = getAdminToken();
+  const payload = {
+    token,
+    title: document.getElementById('admin-popup-title').value,
+    body: document.getElementById('admin-popup-body').value,
+    startAt: document.getElementById('admin-popup-start').value,
+    endsAt: document.getElementById('admin-popup-end').value,
+    status: document.getElementById('admin-popup-status').value
+  };
+  try {
+    await apiPost('savePopup', payload);
+    showToast('Pop-up gemt', 'success');
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+async function adminSaveEvent() {
+  const token = getAdminToken();
+  const id = document.getElementById('admin-event-id').value;
+  const payload = {
+    token,
+    id: id || undefined,
+    title: document.getElementById('admin-event-title').value,
+    description: document.getElementById('admin-event-desc').value,
+    date: document.getElementById('admin-event-date').value,
+    deadline: document.getElementById('admin-event-deadline').value,
+    maxParticipants: parseInt(document.getElementById('admin-event-max').value) || 0,
+    location: document.getElementById('admin-event-location').value,
+    publishFrom: document.getElementById('admin-event-publish-from').value,
+    expiresAt: document.getElementById('admin-event-expires').value,
+    status: document.getElementById('admin-event-status').value
+  };
+  try {
+    await apiPost('saveEvent', payload);
+    showToast('Arrangement gemt', 'success');
+    adminClearEventForm();
+    eventsCache = null;
+    loadAdminEvents();
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+function adminClearEventForm() {
+  ['admin-event-id','admin-event-title','admin-event-desc','admin-event-date','admin-event-deadline','admin-event-location','admin-event-publish-from','admin-event-expires'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('admin-event-max').value = '0';
+  document.getElementById('admin-event-status').value = 'published';
+}
+
+async function loadAdminEvents() {
+  const wrap = document.getElementById('admin-events-table-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = '<div class="spinner"></div>';
+  try {
+    const data = await apiGet('getPublicEvents');
+    const events = data.events || [];
+    if (!events.length) { wrap.innerHTML = '<p class="empty-state">Ingen arrangementer</p>'; return; }
+    wrap.innerHTML = `<table class="admin-table"><thead><tr><th>Titel</th><th>Dato</th><th>Status</th><th>Handlinger</th></tr></thead><tbody>
+      ${events.map(e => `<tr>
+        <td>${escHtml(e.title)}</td>
+        <td>${formatDateDK(e.date)}</td>
+        <td><span class="status-badge ${e.status}">${e.status}</span></td>
+        <td>
+          <button class="btn btn-sm" style="background:rgba(0,0,0,.07)" onclick="adminEditEvent(${JSON.stringify(JSON.stringify(e))})">Rediger</button>
+          <button class="btn btn-sm btn-danger" onclick="adminDeleteEvent('${e.id}')">Slet</button>
+        </td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  } catch(e) { wrap.innerHTML = '<p class="empty-state">Kunne ikke hente arrangementer</p>'; }
+}
+
+function adminEditEvent(json) {
+  const e = JSON.parse(json);
+  document.getElementById('admin-event-id').value = e.id || '';
+  document.getElementById('admin-event-title').value = e.title || '';
+  document.getElementById('admin-event-desc').value = e.description || '';
+  document.getElementById('admin-event-date').value = e.date ? e.date.slice(0,16) : '';
+  document.getElementById('admin-event-deadline').value = e.deadline ? e.deadline.slice(0,16) : '';
+  document.getElementById('admin-event-max').value = e.maxParticipants || 0;
+  document.getElementById('admin-event-location').value = e.location || '';
+  document.getElementById('admin-event-status').value = e.status || 'published';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  showAdminTab('events-admin');
+}
+
+async function adminDeleteEvent(id) {
+  if (!confirm('Slet dette arrangement?')) return;
+  const token = getAdminToken();
+  try {
+    await apiPost('deleteEvent', {token, id});
+    showToast('Arrangement slettet', 'success');
+    eventsCache = null;
+    loadAdminEvents();
+  } catch(e) { showToast('Sletning fejlede', 'error'); }
+}
+
+async function adminSaveVolunteer() {
+  const token = getAdminToken();
+  const payload = {
+    token,
+    title: document.getElementById('admin-vol-title').value,
+    description: document.getElementById('admin-vol-desc').value,
+    date: document.getElementById('admin-vol-date').value,
+    contact: document.getElementById('admin-vol-contact').value
+  };
+  try {
+    await apiPost('saveVolunteer', payload);
+    showToast('Frivilligopgave gemt', 'success');
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+async function adminSaveTournament() {
+  const token = getAdminToken();
+  const payload = {
+    token,
+    title: document.getElementById('admin-tourn-title').value,
+    description: document.getElementById('admin-tourn-desc').value,
+    startDate: document.getElementById('admin-tourn-start').value,
+    endDate: document.getElementById('admin-tourn-end').value,
+    link: document.getElementById('admin-tourn-link').value
+  };
+  try {
+    await apiPost('saveTournament', payload);
+    showToast('Turnering gemt', 'success');
+  } catch(e) { showToast('Gem fejlede', 'error'); }
+}
+
+async function loadAdminRegistrations() {
+  const wrap = document.getElementById('admin-registrations-table');
+  if (!wrap) return;
+  wrap.innerHTML = '<div class="spinner"></div>';
+  try {
+    const token = getAdminToken();
+    const data = await apiPost('exportRegistrations', {token});
+    const regs = data.registrations || [];
+    if (!regs.length) { wrap.innerHTML = '<p class="empty-state">Ingen tilmeldinger</p>'; return; }
+    wrap.innerHTML = `<table class="admin-table"><thead><tr><th>Navn</th><th>E-mail</th><th>Arrangement</th><th>Dato</th></tr></thead><tbody>
+      ${regs.map(r => `<tr><td>${escHtml(r.name)}</td><td>${escHtml(r.email)}</td><td>${escHtml(r.eventTitle||'–')}</td><td>${formatDateTimeDK(r.registeredAt)}</td></tr>`).join('')}
+    </tbody></table>`;
+  } catch(e) { wrap.innerHTML = '<p class="empty-state">Kunne ikke hente tilmeldinger</p>'; }
+}
+
+async function adminExportRegistrations() {
+  const token = getAdminToken();
+  try {
+    const data = await apiPost('exportRegistrations', {token});
+    const regs = data.registrations || [];
+    const csv = ['Navn,Email,Arrangement,Dato',
+      ...regs.map(r => `"${r.name}","${r.email}","${r.eventTitle||''}","${r.registeredAt||''}"`)
+    ].join('\n');
+    const blob = new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `EGC-tilmeldinger-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  } catch(e) { showToast('Eksport fejlede', 'error'); }
+}
+
+/* ═══════════════════════════════════════════════
+   MODALS & TOAST
+═══════════════════════════════════════════════ */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) closeModal(this.id);
+  });
+});
+
+let toastTimer;
+function showToast(msg, type = 'info') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.className = '', 3500);
+}
+
+/* ═══════════════════════════════════════════════
+   GDPR
+═══════════════════════════════════════════════ */
+function checkGDPR() {
+  try {
+    const consent = localStorage.getItem(CFG.GDPR_KEY);
+    if (!consent) document.getElementById('gdpr-banner').classList.add('visible');
+  } catch(e) {
+    document.getElementById('gdpr-banner').classList.add('visible');
+  }
+}
+
+function acceptGDPR(all) {
+  try { localStorage.setItem(CFG.GDPR_KEY, all ? 'all' : 'necessary'); } catch(e) {}
+  document.getElementById('gdpr-banner').classList.remove('visible');
+}
+
+function showPrivacyPolicy() {
+  alert('Privatlivspolitik\n\nEbeltoft Golf Club behandler persondata i overensstemmelse med GDPR. Data slettes automatisk efter 365 dage. Kontakt sekretariatet ved spørgsmål: 71 78 10 06.');
+}
+
+function showCookieSettings() {
+  if (confirm('Vil du nulstille dine cookie-indstillinger?')) {
+    try { localStorage.removeItem(CFG.GDPR_KEY); } catch(e) {}
+    document.getElementById('gdpr-banner').classList.add('visible');
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   PWA
+═══════════════════════════════════════════════ */
+let pwaInstallEvent = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  pwaInstallEvent = e;
+  const dismissed = (() => { try { return localStorage.getItem(CFG.INSTALL_KEY); } catch(e) { return null; } })();
+  if (!dismissed) {
+    setTimeout(() => document.getElementById('pwa-install-banner').classList.add('visible'), 5000);
+  }
+});
+
+function doPWAInstall() {
+  if (!pwaInstallEvent) return;
+  pwaInstallEvent.prompt();
+  pwaInstallEvent.userChoice.then(r => {
+    if (r.outcome === 'accepted') {
+      document.getElementById('pwa-install-banner').classList.remove('visible');
+      try { localStorage.setItem(CFG.INSTALL_KEY, '1'); } catch(e) {}
+    }
+  });
+  pwaInstallEvent = null;
+}
+
+function dismissInstall() {
+  document.getElementById('pwa-install-banner').classList.remove('visible');
+  try { localStorage.setItem(CFG.INSTALL_KEY, '1'); } catch(e) {}
+}
+
+function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data && e.data.type === 'SW_UPDATED') {
+        document.getElementById('pwa-update-banner').classList.add('visible');
+      }
+    });
+  }).catch(() => {});
+}
+
+/* ═══════════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════════ */
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ═══════════════════════════════════════════════
+   AUTO-REFRESH (date management)
+═══════════════════════════════════════════════ */
+function scheduleAutoRefresh() {
+  // Refresh at midnight Copenhagen time
+  const now = nowCPH();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  const msToMidnight = midnight.getTime() - Date.now();
+  setTimeout(() => {
+    eventsCache = null;
+    loadEvents('fp');
+    loadCourseStatus();
+    loadInfobar();
+    scheduleAutoRefresh();
+  }, msToMidnight);
+  // Also refresh every 5 minutes while page is open
+  setInterval(() => {
+    loadCourseStatus();
+    loadInfobar();
+  }, 5 * 60 * 1000);
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Copyright year
+  const yearEl = document.getElementById('copyright-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Language
+  const urlLang = new URL(location.href).searchParams.get('lang');
+  const storedLang = (() => { try { return localStorage.getItem(CFG.LANG_KEY); } catch(e) { return null; } })();
+  const lang = urlLang || storedLang || 'da';
+  loadLang(lang);
+
+  // SPA routing
+  const initPage = new URL(location.href).searchParams.get('p') || 'forside';
+  if (initPage !== 'forside') goTo(initPage);
+
+  // Load shared data
+  loadWeather();
+  loadCourseStatus();
+  loadInfobar();
+  loadPopup();
+  loadEvents('fp');
+
+  // GDPR
+  checkGDPR();
+
+  // PWA + SW
+  registerSW();
+
+  // Scroll animations
+  initScrollReveal();
+
+  // Auto-refresh scheduling
+  scheduleAutoRefresh();
+});
+</script>
+
+<!-- ░░░ EGC 2.0.2: NEW ELEMENTS ░░░ -->
+
+<!-- SW Update notification bar -->
+<div id="sw-update-bar">
+  <span>🔄 En ny version af siden er klar.</span>
+  <button onclick="location.reload()">Opdater nu</button>
+  <button onclick="document.getElementById('sw-update-bar').classList.remove('show')" style="background:transparent;color:rgba(255,255,255,.5);border:none;font-size:20px;cursor:pointer;padding:0 4px">×</button>
+</div>
+
+<!-- PWA Install Banner -->
+<div id="pwa-banner">
+  <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="#1a2e1a"/><path d="M18 8v14M12 16l6 6 6-6" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="26" width="16" height="2.5" rx="1.25" fill="#c9a84c"/></svg>
+  <div id="pwa-banner-text">
+    <strong>Installer EGC som app</strong>
+    Hurtig adgang til banen, vejr og arrangementer – direkte fra din startskærm.
+  </div>
+  <button id="pwa-install-btn" onclick="doPWAInstall()">Installer</button>
+  <button id="pwa-dismiss-btn" onclick="dismissInstall()" aria-label="Luk">×</button>
+</div>
+
+<!-- Welcome Popup -->
+<div id="welcome-popup">
+  <div id="welcome-popup-inner">
+    <div id="welcome-popup-header">
+      <button id="welcome-popup-close" onclick="document.getElementById('welcome-popup').classList.remove('show')" aria-label="Luk">×</button>
+      <h2 id="popup-title">Velkommen til Ebeltoft Golf Club</h2>
+      <p id="popup-subtitle">Mols Bjerge · Djursland · Par 68</p>
+    </div>
+    <div id="welcome-popup-body">
+      <p id="popup-body">Vi glæder os til at byde dig velkommen på banen. Book tid i GolfBox, se kommende arrangementer eller kontakt os – vi er altid klar til at hjælpe.</p>
+      <a href="https://www.golfbox.dk" target="_blank" rel="noopener" class="btn btn-gold" style="display:inline-block;margin-top:4px">Book tid i GolfBox</a>
+    </div>
+    <div id="welcome-popup-footer">
+      <label><input type="checkbox" id="popup-no-more"> Vis ikke igen</label>
+      <button id="popup-dismiss-btn" onclick="dismissPopup()">Luk</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI Chatbot FAB -->
+<button id="chat-fab" onclick="toggleChat()" aria-label="AI Hjælp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+</button>
+
+<!-- Chat Window -->
+<div id="chat-window">
+  <div id="chat-header">
+    <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="#c9a84c"/><text x="18" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2e1a" font-family="Georgia,serif">EGC</text></svg>
+    <div id="chat-header-info">
+      <strong>EGC AI Assistent</strong>
+      <span>Stil et spørgsmål om klubben</span>
+    </div>
+    <button id="chat-close-btn" onclick="toggleChat()" aria-label="Luk chat">×</button>
+  </div>
+  <div id="chat-msgs">
+    <div class="chat-msg bot">Hej! Jeg er EGC's AI-assistent 🏌️ Hvad kan jeg hjælpe dig med?</div>
+  </div>
+  <div id="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Skriv dit spørgsmål…" maxlength="300" onkeydown="if(event.key==='Enter')sendChatMsg()">
+    <button id="chat-send-btn" onclick="sendChatMsg()" aria-label="Send">➤</button>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+
+<script id="egc-brevo">
+/* ═══════════════════════════════════════════════════
+   EGC 2.0.2 — Brevo Integration
+   Email delivery for event registration confirmations
+   Requires: Cloudflare Worker proxying Brevo API
+   (No API keys hardcoded here — all via CFG.WORKER_URL)
+   ═══════════════════════════════════════════════════ */
+
+/**
+ * sendBrevoConfirmation(opts)
+ * Sends a registration confirmation email via Brevo through
+ * the Cloudflare Worker. The Worker holds the Brevo API key.
+ *
+ * @param {Object} opts
+ *   .to       {string}  Recipient email
+ *   .name     {string}  Recipient name
+ *   .subject  {string}  Email subject
+ *   .eventTitle {string} Event name
+ *   .eventDate  {string} Event date (formatted)
+ *   .eventLocation {string} Location (optional)
+ */
+async function sendBrevoConfirmation(opts = {}) {
+  if (!CFG.WORKER_URL || CFG.WORKER_URL.includes('INDSÆT')) {
+    console.warn('EGC Brevo: WORKER_URL ikke konfigureret');
+    return { ok: false, error: 'worker_not_configured' };
+  }
+  try {
+    const body = {
+      action: 'sendEmail',
+      to: opts.to,
+      name: opts.name || '',
+      templateData: {
+        FIRSTNAME: (opts.name || '').split(' ')[0] || opts.name,
+        EVENT_TITLE: opts.eventTitle || '',
+        EVENT_DATE: opts.eventDate || '',
+        EVENT_LOCATION: opts.eventLocation || 'Ebeltoft Golf Club',
+        CLUB_EMAIL: 'info@ebeltoftgolfclub.dk',
+        CLUB_PHONE: '71 78 10 06',
+        CLUB_WEBSITE: location.origin
+      },
+      subject: opts.subject || `Tilmelding bekræftet: ${opts.eventTitle || 'arrangement'}`,
+      htmlBody: `
+        <!DOCTYPE html><html lang="da"><body style="font-family:Georgia,serif;max-width:600px;margin:0 auto;padding:24px;color:#1a2e1a">
+        <div style="text-align:center;border-bottom:2px solid #c9a84c;padding-bottom:16px;margin-bottom:24px">
+          <h1 style="font-size:1.5rem;color:#1a2e1a;margin:0">Ebeltoft Golf Club</h1>
+          <p style="color:#666;font-size:13px;margin:4px 0 0">Mols Bjerge · Djursland</p>
+        </div>
+        <h2 style="color:#2d4a2d">Tilmelding bekræftet ✓</h2>
+        <p>Kære ${opts.name || 'gæst'},</p>
+        <p>Vi bekræfter hermed din tilmelding til:</p>
+        <div style="background:#f5efe6;border-left:4px solid #c9a84c;padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0">
+          <strong style="font-size:1.1rem">${opts.eventTitle || ''}</strong><br>
+          <span style="color:#555">📅 ${opts.eventDate || ''}</span><br>
+          ${opts.eventLocation ? `<span style="color:#555">📍 ${opts.eventLocation}</span>` : ''}
+        </div>
+        <p>Har du spørgsmål, er du altid velkommen til at kontakte os:</p>
+        <p>📞 <a href="tel:+4571781006" style="color:#2d4a2d">71 78 10 06</a><br>
+        ✉ <a href="mailto:info@ebeltoftgolfclub.dk" style="color:#2d4a2d">info@ebeltoftgolfclub.dk</a></p>
+        <p style="margin-top:24px;font-size:13px;color:#888;border-top:1px solid #eee;padding-top:16px">
+          Ebeltoft Golf Club · Ørneborgvej 30 · 8400 Ebeltoft<br>
+          <a href="${location.origin}" style="color:#c9a84c">www.ebeltoftgolfclub.dk</a>
+        </p>
+        </body></html>
+      `
+    };
+    const resp = await fetch(CFG.WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const json = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      console.warn('EGC Brevo: HTTP', resp.status, json);
+      return { ok: false, status: resp.status, error: json.error || 'http_error' };
+    }
+    return { ok: true, messageId: json.messageId };
+  } catch (err) {
+    console.error('EGC Brevo:', err);
+    return { ok: false, error: err.message };
+  }
+}
+
+// Hook Brevo into existing submitTilmelding if present
+// Called after successful Google Apps Script registration
+(function patchSubmitTilmelding() {
+  const _orig = window.submitTilmelding;
+  if (typeof _orig !== 'function') return;
+  window.submitTilmelding = async function(eventId, eventTitle, eventDate, ...rest) {
+    const result = await _orig.call(this, eventId, eventTitle, eventDate, ...rest);
+    // If registration succeeded, attempt Brevo confirmation
+    const email = document.getElementById('til-email')?.value?.trim();
+    const name = document.getElementById('til-navn')?.value?.trim();
+    if (result?.ok && email) {
+      sendBrevoConfirmation({
+        to: email, name,
+        eventTitle, eventDate: eventDate || '',
+        subject: `Tilmelding bekræftet – ${eventTitle}`
+      }).catch(()=>{});
+    }
+    return result;
+  };
+})();
+</script>
 
 </body>
 </html>
